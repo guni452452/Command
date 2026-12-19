@@ -1,0 +1,7 @@
+{"rules":{"users":{"$u":{".read":"auth!=null",".write":"auth.uid==$u"}},
+"nicks":{"$n":{".read":"auth!=null",".write":"auth!=null&&(!data.exists()||data.val()==auth.uid)"}},
+"status":{"$u":{".read":"auth!=null",".write":"auth.uid==$u"}},
+"friends":{"$u":{".read":"auth.uid==$u","$f":{".write":"auth.uid==$u||auth.uid==$f"}}},
+"requests":{"$u":{".read":"auth.uid==$u","$f":{".write":"auth.uid==$u||auth.uid==$f"}}},
+"invites":{"$u":{".read":"auth.uid==$u","$f":{".write":"auth.uid==$u||auth.uid==$f"}}},
+"rooms":{"$r":{".read":"auth!=null",".write":"auth!=null","players":{".validate":"newData.numChildren()<=4"}}}}}
