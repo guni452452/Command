@@ -82,8 +82,8 @@ if(!/^[a-z0-9_]{3,16}$/.test(id))return er.textContent='아이디는 영문/숫�
 if(pw.length<6)return er.textContent='비밀번호는 6자 이상이에요';
 const em=id+'@catsadv.game';
 try{try{await au.signInWithEmailAndPassword(em,pw)}catch(e){
-if(/user-not-found|invalid-credential|invalid-login/.test(e.code)){try{await au.createUserWithEmailAndPassword(em,pw)}catch(e2){throw e2.code=='auth/email-already-in-use'?{code:'wrong'}:e2}}else throw e}
-}catch(e){return er.textContent=(e.code=='wrong'||e.code=='auth/wrong-password')?'비밀번호가 틀렸어요':'로그인 오류: '+e.code}
+if(/user-not-found|invalid-credential|invalid-login|INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND/i.test(e.code+' '+e.message)){try{await au.createUserWithEmailAndPassword(em,pw)}catch(e2){throw e2.code=='auth/email-already-in-use'?{code:'wrong'}:e2}}else throw e}
+}catch(e){return er.textContent=(e.code=='wrong'||e.code=='auth/wrong-password')?'비밀번호가 틀렸어요':'로그인 오류: '+e.code+' '+String(e.message||'').slice(0,90)}
 me=au.currentUser;start()}
 async function start(){const s=await db.ref('users/'+me.uid).once('value');if(!s.exists()){mkc();show('create');return}my=s.val();lobby()}
 // ---- 캐릭터
