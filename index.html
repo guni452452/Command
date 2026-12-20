@@ -42,12 +42,12 @@ input:focus{border-color:#ffb7d0}
 #ab{width:90px;height:90px;border-radius:50%!important;background:#ffb7d0!important;color:#fff}
 #fade{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .3s;z-index:99}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#5b4b6bee;color:#fff;padding:10px 20px;border-radius:16px;opacity:0;transition:opacity .3s;z-index:100;pointer-events:none}
-</style></head><body>
+#g3{position:absolute;inset:0;display:none;z-index:1}#g3 canvas{display:block;position:absolute;inset:0}#tc{z-index:3}#h3{position:absolute;top:10px;left:10px;background:#fffd;border-radius:16px;padding:10px 14px;font-size:16px;line-height:1.6;box-shadow:0 4px 12px #0003;min-width:210px;text-align:left}#h3 .bar{height:12px;background:#ddd;border-radius:6px;overflow:hidden}#h3 .bar i{display:block;height:100%}#m3{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:44px;color:#fff;text-shadow:0 4px 0 #0006;white-space:pre-line;display:none}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body>
 <div id=load class="scr on"><h1>위험한 모험</h1><div id=ls><div id=sw><div class=slime id=sl></div></div><div id=bar><i id=bi></i></div><div id=lt>Loading...<span class=sp></span></div></div></div>
 <div id=main class=scr><h1>위험한 모험</h1><button class=b id=pl>PLAY</button><button class="b g" id=s1>SETTINGS</button></div>
 <div id=login class=scr><h2>로그인</h2><div class=er>처음이면 자동으로 새 계정이 만들어져요</div><input id=id type=text placeholder="아이디 (영문/숫자/_ 3~16자)" autocomplete=username><input id=pw type=password placeholder="비밀번호 (6자 이상)" autocomplete=current-password><div class=er id=err></div><button class=b id=en>ENTER</button><button class="b g" id=dn>완료</button></div>
 <div id=create class=scr><h2>캐릭터 만들기</h2><div class=row><canvas id=pv width=220 height=220></canvas><div id=cc></div></div></div>
-<div id=lobby class=scr><canvas id=cv width=960 height=540></canvas>
+<div id=lobby class=scr><div id=g3><div id=h3></div><div id=m3></div></div><canvas id=cv width=960 height=540></canvas>
 <div id=top><div id=fw><button class="b g" id=fb>FRIENDS</button><div id=fp><div id=fl></div><div id=fa><button class=b id=af>+ ADD FRIEND</button><button class=b id=ms>MESSAGES<span id=mc></span></button></div><div id=fx></div></div></div><button class=b id=s2>SETTINGS</button></div>
 <div id=tc><div id=dp><i data-k=w style="grid-area:1/2">▲</i><i data-k=a style="grid-area:2/1">◀</i><i data-k=s style="grid-area:2/2">▼</i><i data-k=d style="grid-area:2/3">▶</i></div><i data-k=sp id=ab>SPACE</i></div></div>
 <div id=set class="scr md"><h2>SETTINGS</h2><button class=b id=sn>효과음: ON</button><button class=b id=lo>로그아웃</button><button class="b g" id=sx>닫기</button></div>
@@ -118,22 +118,18 @@ const s=await db.ref('rooms/'+r+'/players').once('value');if(s.numChildren()>=4&
 if(R){rref.off();const o=db.ref('rooms/'+R);o.child('players/'+me.uid).onDisconnect().cancel();o.child('tok/by').onDisconnect().cancel();if((RM.tok||{}).by==me.uid)o.child('tok/by').set(null);o.child('players/'+me.uid).remove()}
 R=r;rref=db.ref('rooms/'+r);RM={};L={};const p=rref.child('players/'+me.uid);p.onDisconnect().remove();await p.set({x:pos.x|0,y:pos.y|0,a:0,c:0});rref.on('value',onRoom);setSt()}
 const ud=u=>{if(UD[u]===undefined){UD[u]=0;db.ref('users/'+u).once('value').then(s=>{UD[u]=s.val();rf()})}};
-function onRoom(s){RM=s.val()||{};const g=RM.go;
+function onRoom(s){RM=s.val()||{};if(mode=='game'&&RM.g3&&Object.keys(RM.players||{}).sort()[0]!=me.uid)S=Object.assign({rm:{},it:[],H:{}},RM.g3);const g=RM.go;
 if(g&&mode=='lobby'&&gT!=g.t&&Date.now()+off-g.t<6000)sg(g);else if(!g&&mode=='game')tl();
 if(RM.g&&RM.g.over&&bs!=gT){bs=gT;db.ref('users/'+me.uid+'/best').transaction(v=>Math.max(v||0,(RM.g.x/60)|0))}
 Object.keys(RM.players||{}).forEach(ud)}
-function sg(g){mode='game';gT=g.t;let s=g.t%2147483646+1;const r=()=>(s=s*16807%2147483647)/2147483647;trees=[];
-for(let i=0;i<90;i++){const u=r()<.5;trees.push({x:200+r()*5800,y:u?105+r()*100:360+r()*150,k:r()<.6?0:1})}
-const i=Object.keys(RM.players).sort().indexOf(me.uid);pos={x:300+i*40,y:400};carry=0;setSt();sn(660,.3);sn(880,.4)}
-function tl(){mode='lobby';pos={x:480,y:300};carry=0;setSt()}
 // ---- 난이도 토큰 (SPACE로 잡고 끌기)
 const tpos=()=>{const t=RM.tok;return t&&t.x!=null?t:{x:210+(RM.diff??1)*180,y:475}};
-function grab(){if(!R)return;if(mode=='game'){const q=RM.g||{};if(!q.over&&q.tr>0&&Math.hypot(pos.x-q.te*60,pos.y-270)<130){rref.child('place').push(1);sn(700,.1)}return}if(mode!='lobby')return;const t=RM.tok||{},rr=rref;
+function grab(){if(!R)return;if(mode=='game'){q3.ac++;return}if(mode!='lobby')return;const t=RM.tok||{},rr=rref;
 if(t.by==me.uid){const i=cl(Math.round((pos.x-210)/180),0,3);rr.update({tok:{x:210+i*180,y:475,by:null},diff:i});sn(520,.15)}
 else if(!t.by&&Math.hypot(pos.x-tpos().x,pos.y-tpos().y)<85){rr.child('tok').set({x:pos.x|0,y:(pos.y-34)|0,by:me.uid});rr.child('tok/by').onDisconnect().set(null);sn(820)}}
 // ---- 입력
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'){if(e.key=='Enter'){if(e.target.id=='id'||e.target.id=='pw')enter();else if(e.target.id=='fn')addf()}return}
-const k=e.key==' '?'sp':e.key.length>1?e.key:e.key.toLowerCase();if(k=='sp')e.preventDefault();if(K[k])return;K[k]=1;if(k=='sp'&&$('lobby').classList.contains('on'))grab()});
+const k=e.key==' '?'sp':e.key.length>1?e.key:e.key.toLowerCase();if(k=='sp')e.preventDefault();if(K[k])return;K[k]=1;if((k=='sp'||(k=='Enter'&&mode=='game'))&&$('lobby').classList.contains('on'))grab()});
 addEventListener('keyup',e=>{K[e.key==' '?'sp':e.key.length>1?e.key:e.key.toLowerCase()]=0});addEventListener('blur',()=>{for(const k in K)K[k]=0});
 document.querySelectorAll('#tc i').forEach(b=>{const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();K[k]=1;if(k=='sp')grab()};b.onpointerup=b.onpointerleave=()=>K[k]=0});
 // ---- 시뮬레이션 / 전송
@@ -141,20 +137,15 @@ function step(dt){const dx=(K.d||K.ArrowRight?1:0)-(K.a||K.ArrowLeft?1:0),dy=(K.
 if(mv){const l=Math.hypot(dx,dy);pos.x=cl(pos.x+dx/l*230*dt,30,mode=='game'?6000:W-30);pos.y=cl(pos.y+dy/l*230*dt,100,H-18)}
 if(mode=='game'){const q=RM.g||{};if(!q.over&&K.sp&&!carry){const t=trees.find(t=>!(T<t.cd)&&Math.hypot(t.x-pos.x,t.y-pos.y)<55);if(t){chop+=dt;if(chop>(t.k?1.4:.8)){chop=0;carry=t.k+1;t.cd=T+12;sn(900,.1)}}else chop=0}else chop=0;
 if(carry&&Math.hypot(pos.x-((q.x||240)-70),pos.y-275)<110){rref.child('deliver').push(carry);carry=0;sn(500,.15)}}}
-setInterval(()=>{if(!R||!RM.players||!RM.players[me.uid])return;const u={},t=RM.tok;u['players/'+me.uid]={x:pos.x|0,y:pos.y|0,a:K.sp&&mode=='game'?1:0,c:carry};
+setInterval(()=>{if(!R||!RM.players||!RM.players[me.uid])return;const u={},t=RM.tok;u['players/'+me.uid]=mode=='game'?{x:q3.x*100|0,y:q3.z*100|0,a:q3.ac,r:q3.ry*100|0}:{x:pos.x|0,y:pos.y|0,a:0,c:0};
 if(mode=='lobby'&&t&&t.by==me.uid)u.tok={x:pos.x|0,y:(pos.y-34)|0,by:me.uid};
 const j=JSON.stringify(u);if(j==last)return;last=j;rref.update(u)},80);
 // 방장(가장 작은 uid) 클라이언트가 PLAY 발판 2초 검증과 게임 시뮬레이션을 담당
 setInterval(()=>{if(!R||!RM.players||Object.keys(RM.players).sort()[0]!=me.uid)return;const ps=RM.players,ids=Object.keys(ps),now=Date.now()+off,r=rref;
 if(!RM.go){const all=ids.every(u=>inPad(ps[u].x,ps[u].y));
-if(!all){if(RM.rdy)r.child('rdy').remove()}else if(!RM.rdy)r.child('rdy').set(TS);else if(now-RM.rdy>=2000)r.update({go:{t:TS,d:RM.diff??1},rdy:null,g:null,deliver:null});return}
+if(!all){if(RM.rdy)r.child('rdy').remove()}else if(!RM.rdy)r.child('rdy').set(TS);else if(now-RM.rdy>=2000)r.update({go:{t:TS,d:RM.diff??1},rdy:null,g:null,g3:null,deliver:null});return}
 if(mode=='lobby'&&now-RM.go.t>6000){r.update({go:null,g:null});return}
-const g=Object.assign({x:240,te:10,wd:0,ir:0,tr:2,t:0,over:0},RM.g||{}),dt=.1,d=RM.go.d||0;
-if(g.over){g.oe=g.oe||now;if(now-g.oe>5000)r.update({go:null,g:null,deliver:null,place:null});else r.child('g').set(g);return}
-const dv=RM.deliver?Object.values(RM.deliver):[],pl=RM.place?Object.keys(RM.place).length:0;if(dv.length)r.child('deliver').remove();if(pl)r.child('place').remove();
-dv.forEach(v=>v==1?g.wd++:g.ir++);const k=Math.min(g.wd,g.ir);g.wd-=k;g.ir-=k;g.tr+=k;const p=Math.min(pl,g.tr);g.tr-=p;g.te+=p;
-g.t+=dt;g.x+=[12,16,21,28][d]*(1+g.t/180)*dt;if(g.x>=g.te*60-6){g.x=g.te*60-6;g.over=1}
-r.child('g').set(g)},100);
+},100);
 // ---- 그리기
 function rr(g,x,y,w,h,r,f){g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.shadowColor='#0002';g.shadowBlur=6;g.shadowOffsetY=4;g.fill();g.shadowColor='transparent'}
 function draw(){const g=cv.getContext('2d'),G=mode=='game',co=G?cl(pos.x-480,0,5040):0;
@@ -185,7 +176,7 @@ g.textAlign='center';g.fillStyle='#5b4b6b';g.font='16px Jua';g.fillText('나무�
 if(q.over){g.fillStyle='#0006';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.font='60px Jua';g.fillText('GAME OVER',W/2,250);g.font='28px Jua';g.fillText(`${m}m 달렸어요`,W/2,300)}}
 let lt=0;function loop(ts){const dt=Math.min(.05,(ts-lt)/1000||0);lt=ts;T+=dt;
 if($('create').classList.contains('on'))pv();
-if(R&&$('lobby').classList.contains('on')){step(dt);draw()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+if(R&&$('lobby').classList.contains('on')){if(mode=='game'&&G3)G3.tick(dt);else{step(dt);draw()}}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 // ---- 친구 시스템
 function lst(){db.ref('friends/'+me.uid).on('value',s=>{FR=s.val()||{};Object.keys(FR).forEach(u=>{if(Wt[u])return;Wt[u]=1;db.ref('users/'+u).on('value',x=>{UD[u]=x.val();rf()});db.ref('status/'+u).on('value',x=>{ST[u]=x.val()||{};rf()})});rf()});
 db.ref('requests/'+me.uid).on('value',s=>{RQ=s.val()||{};fxm=='add'?bd():fxr()});db.ref('invites/'+me.uid).on('value',s=>{IV=s.val()||{};fxm=='add'?bd():fxr()})}
@@ -211,4 +202,77 @@ $('fw').onmouseenter=()=>$('fw').classList.add('open');$('fw').onmouseleave=()=>
 $('fb').onclick=()=>{pin=!pin;$('fw').classList.toggle('open',pin)};
 let sf=0;setInterval(()=>{sf=(sf+1)%55;const p=`-${(sf%11)*160}px -${(sf/11|0)*120}px`;document.querySelectorAll('.slime').forEach(e=>e.style.backgroundPosition=p)},70);
 addEventListener('unhandledrejection',e=>{const r=e.reason||{};toast('오류: '+(r.code||r.message||r));$('err').textContent='오류: '+(r.code||r.message||r)});
+// ===== 3D 철도 건설 (Three.js): 방장이 계산(sim), 모두가 같은 상태 S를 보고 그림 =====
+const TZ=6,Z0=6.5,GOAL=70,M3={},bm=(w,h,d,c,x=0,y=0,z=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M3[c]||(M3[c]=new THREE.MeshLambertMaterial({color:c,flatShading:true})));m.position.set(x,y,z);return m};
+let S,G3,RD,CM,q3={x:4,z:8.6,ry:0,ac:0};
+const mS=()=>({ex:2.6,E:18,heat:0,fire:0,cw:0,ci:0,busy:0,over:0,T:0,v:0,n:3,rm:{},H:{},it:[{id:0,k:'axe',x:3.5,z:10},{id:1,k:'pickaxe',x:5,z:10},{id:2,k:'bucket',x:6.5,z:10}]});
+function rs3(){if(!RD)return;const a=innerWidth/innerHeight,V=7.5;CM.left=-V*a;CM.right=V*a;CM.top=V;CM.bottom=-V;CM.updateProjectionMatrix();RD.setSize(innerWidth,innerHeight)}
+function init3(){RD=new THREE.WebGLRenderer({antialias:true});RD.setPixelRatio(Math.min(devicePixelRatio,2));$('g3').prepend(RD.domElement);CM=new THREE.OrthographicCamera(-1,1,1,-1,.1,100);addEventListener('resize',rs3);rs3()}
+function im3(o){const g=new THREE.Group(),k=o.k;
+if(k=='wood')g.add(bm(.6,.25,.25,0x9a6a3a,0,.12,0));else if(k=='iron')g.add(bm(.45,.22,.3,0xcfd3e0,0,.11,0));
+else if(k=='rail')g.add(bm(.8,.05,.08,0xdfe3ee,0,.08,-.2),bm(.8,.05,.08,0xdfe3ee,0,.08,.2),bm(.12,.06,.6,0x9a7a58,-.25,.05,0),bm(.12,.06,.6,0x9a7a58,.25,.05,0));
+else if(k=='bucket'){g.add(bm(.45,.4,.45,0xe8b04a,0,.2,0));if(o.w)g.add(bm(.35,.05,.35,0x4aa8ff,0,.4,0))}
+else g.add(bm(.12,.8,.12,0x8a5a3a,0,.4,0),k=='axe'?bm(.4,.25,.12,0xcfd3e0,.15,.75,0):bm(.7,.12,.12,0xcfd3e0,0,.8,0));return g}
+function pm3(c){const g=new THREE.Group();g.add(bm(.7,.6,.7,c,0,.5,0),bm(.8,.55,.8,c,0,1.1,0),bm(.2,.25,.2,c,-.28,1.5,0),bm(.2,.25,.2,c,.28,1.5,0),bm(.1,.1,.05,0x333333,-.18,1.15,.41),bm(.1,.1,.05,0x333333,.18,1.15,.41));return g}
+function b3(seed){const sc=new THREE.Scene();sc.background=new THREE.Color(0x9fd8ff);let sd=seed%2147483646+1;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+sc.add(new THREE.AmbientLight(0xffffff,.7));const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(-6,12,8);sc.add(dl);
+const GX=GOAL+12,gi=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.4,1),new THREE.MeshLambertMaterial({color:0xffffff}),(GX+4)*21),gm=new THREE.Matrix4();let n=0;
+for(let x=-4;x<GX;x++)for(let z=-4;z<17;z++){gm.setPosition(x+.5,-.2,z+.5);gi.setMatrixAt(n,gm);gi.setColorAt(n++,new THREE.Color(z<0||z>12||x<0?0x6fb865:(x+z)&1?0x8fd47a:0x82c96f))}sc.add(gi);
+const so=[],wt=[],occ=new Set(),sl=(k,g,x,z,hp)=>{g.position.set(x,0,z);sc.add(g);so.push({k,m:g,x,z,hp,i:so.length});occ.add((x-.5)*100+(z-.5))};
+const tree=(x,z)=>{const g=new THREE.Group();g.add(bm(.3,.9,.3,0x8a5a3a,0,.45,0),bm(1,.7,1,0x4faa5f,0,1.2,0),bm(.7,.6,.7,0x62c070,0,1.8,0));sl('tree',g,x+.5,z+.5,1.3)};
+const ore=(x,z)=>{const g=new THREE.Group();g.add(bm(.9,.7,.9,0x8c93a6,0,.35,0),bm(.3,.3,.3,0xe8934a,.2,.75,.1),bm(.25,.25,.25,0xe8934a,-.2,.6,.3));sl('ore',g,x+.5,z+.5,2)};
+const rock=(x,z)=>{const g=new THREE.Group();g.add(bm(1,.8,1,0x9a9aaa,0,.4,0),bm(.7,.4,.7,0xb4b4c4,.05,.95,0));sl('rock',g,x+.5,z+.5,2.4)};
+for(let i=0;i<4;i++){const px=16+i*14+(rnd()*4|0),pz=i%2?9:1;for(let a=0;a<3;a++)for(let b=0;b<3;b++){sc.add(bm(1,.12,1,0x4aa8ff,px+a+.5,.03,pz+b+.5));wt.push({x:px+a+.5,z:pz+b+.5});so.push({k:'water',x:px+a+.5,z:pz+b+.5,i:so.length,m:{}});occ.add((px+a)*100+pz+b)}}
+for(let x=8;x<GOAL+8;x++)for(let z=0;z<13;z++){if(z==TZ||occ.has(x*100+z))continue;const r=rnd();if(r<.11)tree(x,z);else if(r<.15)ore(x,z)}
+for(let x=14;x<GOAL+4;x+=9+(rnd()*4|0))rock(x,TZ);
+sc.add(bm(2,1.4,3,0xffd36e,-1.5,.7,Z0),bm(3,1.8,4,0xffd36e,GOAL+2.5,.9,Z0),bm(.15,2.4,.15,0x8a5a3a,GOAL+1.2,1.2,Z0-1.6),bm(.9,.5,.08,0xff5c8a,GOAL+1.65,2.1,Z0-1.6));
+const eng=new THREE.Group();eng.add(bm(2.2,.8,1.1,0xe25c5c,0,.7,0),bm(.9,.9,1.1,0xb94444,-.6,1.5,0),bm(.4,.6,.4,0x3a3a46,.6,1.4,0),bm(1.1,.3,1.2,0x3a3a46,-.6,2.05,0),bm(2.2,.3,1.3,0x3a3a46,0,.15,0));sc.add(eng);
+const car=new THREE.Group(),gear=bm(.5,.5,.5,0xffd36e,0,1.75,0);car.add(bm(2.2,1,1.1,0x6fa8e8,0,.75,0),bm(2.2,.2,1.3,0x4a83c4,0,1.35,0),bm(2.2,.3,1.3,0x3a3a46,0,.15,0),gear);sc.add(car);
+const fire=new THREE.Group();fire.add(bm(.3,.4,.3,0xff7a2a),bm(.2,.5,.2,0xffd23f,.2,.1,.1),bm(.25,.35,.25,0xff4a2a,-.2,0,-.1));fire.visible=false;fire.position.set(.6,1.9,0);eng.add(fire);
+const sm=[0,1,2].map(()=>{const m=bm(.4,.4,.4,0xffffff);sc.add(m);return m});
+const addTrack=i=>{const g=new THREE.Group();g.add(bm(.2,.06,1,0x9a7a58,-.3,.03,0),bm(.2,.06,1,0x9a7a58,.3,.03,0),bm(1,.1,.1,0xdfe3ee,0,.1,-.3),bm(1,.1,.1,0xdfe3ee,0,.1,.3));g.position.set(i+.5,0,Z0);sc.add(g)};
+let bc=0,te=0,iv=-1,im=[],lt=-1,oe=0,cx=6;const mt={},lastA={},pl={},tp=t=>{S.tp=t;S.tpn=(S.tpn||0)+1};
+const PP=u=>{if(u==me.uid)return q3;const p=(RM.players||{})[u];return p?{x:p.x/100,z:p.y/100,ry:(p.r||0)/100,ac:p.a||0}:q3},dist=(p,x,z)=>Math.hypot(p.x-x,p.z-z),hit=(x,z)=>so.some(o=>!S.rm[o.i]&&Math.hypot(o.x-x,o.z-z)<.8);
+function act(u,p){const h=S.H[u];
+if(h){const k=h.k;
+if((k=='wood'||k=='iron')&&dist(p,S.ex-2.6,Z0)<2.6){k=='wood'?S.cw++:S.ci++;delete S.H[u];tp('제작칸에 넣었어요!');return}
+if(k=='rail'&&dist(p,S.E+.5,Z0)<2.8){if(so.some(o=>o.k=='rock'&&!S.rm[o.i]&&Math.abs(o.x-(S.E+.5))<.7)){tp('바위가 막고 있어요! 곡괭이로 부수세요');return}S.E++;delete S.H[u];return}
+if(k=='bucket'&&h.w&&dist(p,S.ex,Z0)<3){delete h.w;S.heat=0;S.fire=0;tp('치익~ 불을 껐어요!');return}
+const o={id:S.n++,k,x:p.x+Math.sin(p.ry)*.9,z:p.z+Math.cos(p.ry)*.9};if(h.w)o.w=1;S.it.push(o);S.v++;delete S.H[u]}
+else{let b=-1,bd=1.5;S.it.forEach((o,i)=>{const d=dist(p,o.x,o.z);if(d<bd){bd=d;b=i}});if(b>=0){const o=S.it.splice(b,1)[0],h2={k:o.k};if(o.w)h2.w=1;S.H[u]=h2;S.v++}}}
+function sim(dt,ids){
+if(S.over){S.oe=(S.oe||0)+dt;if(S.oe>5&&!oe){oe=1;rref.update({go:null,g3:null})}}
+else{S.T+=dt;
+ids.forEach(u=>{const p=PP(u);if((lastA[u]??p.ac)!=p.ac)act(u,p);lastA[u]=p.ac;
+const h=S.H[u],tk=h&&(h.k=='axe'?['tree']:h.k=='pickaxe'?['ore','rock']:0);let tg=null;
+if(tk){let bd=1.6;for(const o of so)if(!S.rm[o.i]&&tk.includes(o.k)){const d=dist(p,o.x,o.z);if(d<bd){bd=d;tg=o}}}
+if(tg){mt[u]=(mt[u]||0)+dt;if(mt[u]>=tg.hp){mt[u]=0;S.rm[tg.i]=1;if(tg.k!='rock'){S.it.push({id:S.n++,k:tg.k=='tree'?'wood':'iron',x:tg.x,z:tg.z});S.v++}}}else mt[u]=0;
+if(h&&h.k=='bucket'&&!h.w&&wt.some(w=>dist(p,w.x,w.z)<1.7)){h.w=1;tp('물을 담았어요! 기차 근처에서 불을 끄세요')}});
+S.ex+=(.42+S.T*.0022)*dt;
+if(S.ex+1.1>S.E+.2){S.over=1;S.msg='열차가 선로 끝에서 탈선했어요!'}
+else if(S.ex>=GOAL){S.over=1;S.win=1;S.msg='총 '+(S.T|0)+'초 걸렸어요'}
+S.heat+=dt*(S.fire?5.2:1.2);if(S.heat>65)S.fire=1;if(S.heat>=100){S.heat=100;S.over=1;S.msg='엔진이 과열되어 폭발했어요!'}
+if(!S.busy&&S.cw>0&&S.ci>0){S.cw--;S.ci--;S.busy=1.5}else if(S.busy>0){S.busy-=dt;if(S.busy<=0){S.busy=0;S.it.push({id:S.n++,k:'rail',x:S.ex-2.6+rnd()-.5,z:Z0+1.9});S.v++}}}
+if((bc+=dt)>.1){bc=0;rref.child('g3').set(S)}}
+function view(dt,ids,mvg){const T=S.T;so.forEach(o=>o.m.visible=!S.rm[o.i]);while(te<S.E)addTrack(te++);
+if(S.v!=iv){im.forEach(m=>sc.remove(m));im=S.it.map(o=>{const m=im3(o);m.position.set(o.x,.15,o.z);sc.add(m);return m});iv=S.v}
+eng.position.set(S.ex,0,Z0);car.position.set(S.ex-2.6,0,Z0);gear.rotation.y+=S.busy?dt*6:0;fire.visible=!!S.fire;fire.scale.y=.8+Math.sin(T*25)*.3;
+sm.forEach((m,i)=>{const f=(T*.9+i/3)%1;m.position.set(S.ex+.6-f*.8,2+f*1.6,Z0);m.scale.setScalar(1-f*.6)});
+let sx=S.ex,c=1;
+ids.forEach((u,i)=>{const p=PP(u),self=u==me.uid;let e=pl[u];if(!e){const col=(UD[u]&&UD[u].ch&&UD[u].ch.c)||'#ffb7d0';e=pl[u]={m:pm3(col),hk:'',l:{x:p.x,z:p.z}};sc.add(e.m)}
+const ox=e.l.x,oz=e.l.z;if(self){e.l.x=p.x;e.l.z=p.z}else{e.l.x+=(p.x-ox)*.3;e.l.z+=(p.z-oz)*.3}e.m.rotation.y=p.ry;
+e.m.position.set(e.l.x,(self?mvg:Math.hypot(e.l.x-ox,e.l.z-oz)>.01)?Math.abs(Math.sin(T*14+i))*.1:0,e.l.z);
+const h=S.H[u],hk=h?h.k+(h.w?'w':''):'';if(e.hk!=hk){if(e.hm)e.m.remove(e.hm);e.hm=h?im3(h):null;if(e.hm){e.hm.position.set(0,1.95,0);e.m.add(e.hm)}e.hk=hk}
+sx+=e.l.x;c++});
+for(const u in pl)if(!ids.includes(u)){sc.remove(pl[u].m);delete pl[u]}
+cx+=(sx/c-cx)*Math.min(1,dt*3);CM.position.set(cx,17,Z0+12);CM.lookAt(cx,0,Z0);RD.render(sc,CM);
+$('h3').innerHTML=`<b>거리</b> ${Math.min(GOAL,S.ex|0)} / ${GOAL}m<br><b>과열</b><div class=bar><i style="width:${S.heat}%;background:${S.heat>65?'#ff5c5c':'#ffb04a'}"></i></div><b>제작칸</b> 나무 ${S.cw} · 철 ${S.ci}${S.busy?' · 제작 중...':''}<br><b>남은 선로</b> ${Math.max(0,(S.E-S.ex-1.1)|0)}칸<br><small>이동 WASD/방향키 · Space/Enter 줍기·놓기</small>`;
+const m=$('m3');m.style.display=S.over?'block':'none';if(S.over)m.textContent=(S.win?'도착! 클리어':'GAME OVER')+'\n'+S.msg;
+if(S.tpn!=lt){lt=S.tpn;if(S.tp)toast(S.tp)}}
+return{tick(dt){const ids=Object.keys(RM.players||{}).sort();
+const dx=(K.d||K.ArrowRight?1:0)-(K.a||K.ArrowLeft?1:0),dz=(K.s||K.ArrowDown?1:0)-(K.w||K.ArrowUp?1:0);
+if(!S.over&&(dx||dz)){const l=Math.hypot(dx,dz);[[dx/l*4.6*dt,0],[0,dz/l*4.6*dt]].forEach(([a,b])=>{const x=q3.x+a,z=q3.z+b;if(x>.5&&x<GOAL+8&&z>.5&&z<12.5&&!hit(x,z)){q3.x=x;q3.z=z}});q3.ry=Math.atan2(dx,dz)}
+if(ids[0]==me.uid)sim(dt,ids);view(dt,ids,dx||dz)}}}
+function sg(g){mode='game';gT=g.t;S=mS();if(!RD)init3();const i=Object.keys(RM.players).sort().indexOf(me.uid);q3={x:4+i*1.5,z:8.6,ry:0,ac:0};G3=b3(g.t);$('g3').style.display='block';cv.style.display='none';setSt();sn(660,.3);sn(880,.4)}
+function tl(){mode='lobby';pos={x:480,y:300};carry=0;G3=null;$('g3').style.display='none';cv.style.display='';setSt()}
 </script></body></html>
