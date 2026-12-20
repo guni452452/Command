@@ -83,7 +83,7 @@ const em=id+'@catsadv.game';
 try{try{await au.signInWithEmailAndPassword(em,pw)}catch(e){
 if(/user-not-found|invalid-credential|invalid-login|INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND/i.test(e.code+' '+e.message)){try{await au.createUserWithEmailAndPassword(em,pw)}catch(e2){throw e2.code=='auth/email-already-in-use'?{code:'wrong'}:e2}}else throw e}
 }catch(e){return er.textContent=(e.code=='wrong'||e.code=='auth/wrong-password')?'비밀번호가 틀렸어요':'로그인 오류: '+e.code+' '+String(e.message||'').slice(0,90)}
-me=au.currentUser;start()}
+me=au.currentUser;try{await start()}catch(e){er.textContent='오류: '+(e.code||e.message)}}
 async function start(){const s=await db.ref('users/'+me.uid).once('value');if(!s.exists()){mkc();show('create');return}my=s.val();lobby()}
 // ---- 캐릭터
 function dc(g,x,y,c,t,m,s=1){const k=m?Math.sin(t*12):0,w=38*c.r*s*(1+k*.06),h=38/c.r*s*(1-k*.06),by=m?Math.abs(k)*5*s:Math.sin(t*3)*1.5*s;
@@ -209,4 +209,5 @@ else if(d.ig)db.ref('invites/'+me.uid+'/'+d.ig).remove()};
 $('fw').onmouseenter=()=>$('fw').classList.add('open');$('fw').onmouseleave=()=>{if(!pin)$('fw').classList.remove('open')};
 $('fb').onclick=()=>{pin=!pin;$('fw').classList.toggle('open',pin)};
 let sf=0;setInterval(()=>{sf=(sf+1)%55;const p=`-${(sf%11)*160}px -${(sf/11|0)*120}px`;document.querySelectorAll('.slime').forEach(e=>e.style.backgroundPosition=p)},70);
+addEventListener('unhandledrejection',e=>{const r=e.reason||{};toast('오류: '+(r.code||r.message||r));$('err').textContent='오류: '+(r.code||r.message||r)});
 </script></body></html>
