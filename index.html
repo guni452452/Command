@@ -70,7 +70,8 @@ firebase.initializeApp(FB);au=firebase.auth();db=firebase.database();TS=firebase
 me=await new Promise(r=>{const o=au.onAuthStateChanged(u=>{o();r(u)})});tg=1;
 while(pr<.99)await new Promise(r=>setTimeout(r,50));show('main')}catch(e){$('lt').textContent='오류: '+(e.message||'네트워크')+' (apiKey를 확인하세요)'}})();
 // ---- 메인/설정/로그인
-$('pl').onclick=()=>me?start():show('login');
+const sh=m=>setTimeout(()=>{$('err').textContent=m},400);
+$('pl').onclick=async()=>{try{if(me)await start();else show('login')}catch(e){me=null;show('login');sh('오류: '+(e.code||e.message)+' — 다시 로그인해 주세요')}};
 [$('s1'),$('s2')].forEach(b=>b.onclick=()=>{$('lo').style.display=me?'':'none';$('set').classList.add('on')});
 $('sx').onclick=()=>$('set').classList.remove('on');
 $('sn').onclick=()=>{vol=!vol;$('sn').textContent='효과음: '+(vol?'ON':'OFF')};
@@ -84,7 +85,7 @@ try{try{await au.signInWithEmailAndPassword(em,pw)}catch(e){
 if(/user-not-found|invalid-credential|invalid-login|INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND/i.test(e.code+' '+e.message)){try{await au.createUserWithEmailAndPassword(em,pw)}catch(e2){throw e2.code=='auth/email-already-in-use'?{code:'wrong'}:e2}}else throw e}
 }catch(e){return er.textContent=(e.code=='wrong'||e.code=='auth/wrong-password')?'비밀번호가 틀렸어요':'로그인 오류: '+e.code+' '+String(e.message||'').slice(0,90)}
 me=au.currentUser;try{await start()}catch(e){er.textContent='오류: '+(e.code||e.message)}}
-async function start(){const s=await db.ref('users/'+me.uid).once('value');if(!s.exists()){mkc();show('create');return}my=s.val();lobby()}
+async function start(){const s=await Promise.race([db.ref('users/'+me.uid).once('value'),new Promise((_,j)=>setTimeout(()=>j({code:'timeout',message:'DB 응답이 없어요 (데이터베이스 규칙/주소 확인)'}),8000))]);if(!s.exists()){mkc();show('create');return}my=s.val();lobby()}
 // ---- 캐릭터
 function dc(g,x,y,c,t,m,s=1){const k=m?Math.sin(t*12):0,w=38*c.r*s*(1+k*.06),h=38/c.r*s*(1-k*.06),by=m?Math.abs(k)*5*s:Math.sin(t*3)*1.5*s;
 g.fillStyle='#0002';g.beginPath();g.ellipse(x,y,w*.55,6*s,0,0,7);g.fill();
