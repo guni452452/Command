@@ -4,4 +4,4 @@
 "friends":{"$u":{".read":"auth.uid==$u","$f":{".write":"auth.uid==$u||auth.uid==$f"}}},
 "requests":{"$u":{".read":"auth.uid==$u","$f":{".write":"auth.uid==$u||auth.uid==$f"}}},
 "invites":{"$u":{".read":"auth.uid==$u","$f":{".write":"auth.uid==$u||auth.uid==$f"}}},
-"rooms":{"$r":{".read":"auth!=null",".write":"auth!=null","players":{".validate":"newData.numChildren()<=4"}}}}}
+"rooms":{"$r":{".read":"auth!=null",".write":"auth!=null"}}}}
