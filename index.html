@@ -322,7 +322,7 @@ const CT=[['제작차',0x4f8fe0,1,['선로 제작이 2배 빨라져요','선로 
 ['과급차',0xe0603a,2,['철 5개를 넣으면 다음 휴게소까지 바로 앞뒤 열차가 1티어 올라요','철 5개를 넣으면 다음 휴게소까지 앞뒤 2칸씩, 4칸이 1티어 올라요','철 5개를 넣으면 다음 휴게소까지 나머지 열차가 모두 1티어 올라요'],'#ff6a3a'],
 ['광차',0x6f7890,2,['20초마다 철 1개가 생겨요','20초마다 철 2개가 생겨요','20초마다 철 3개가 생겨요'],'#c8d8ff'],
 ['나침반차',0x3d6bff,1,['휴게소 방향을 점선으로 알려줘요','장애물을 피해 가는 길을 점선으로 알려줘요','가는 길과 숨겨진 볼트 위치까지 알려줘요'],'#5a8cff'],
-['변환차',0x9a5cf0,2,['6초마다 나무 2개를 철 1개로 바꿔요','3초마다 나무 2개를 철 1개로 바꿔요','2초마다 나무 2개를 철 1개로 바꿔요'],'#d08cff'],
+['변환차',0x9a5cf0,2,['20초마다 제작칸의 나무와 철 중 많은 쪽 1개를 적은 쪽으로 바꿔요 (2개 이상 차이 날 때만)','12초마다 제작칸의 나무와 철 중 많은 쪽 1개를 적은 쪽으로 바꿔요 (2개 이상 차이 날 때만)','8초마다 제작칸의 나무와 철 중 많은 쪽 1개를 적은 쪽으로 바꿔요 (2개 이상 차이 날 때만)'],'#d08cff'],
 ['다이너마이트차',0xc0392b,3,['40초마다 선로 앞 3칸 안을 폭파해요','20초마다 선로 앞 4칸 안을 폭파해요','13초마다 선로 앞 5칸 안을 폭파해요'],'#ff4a4a'],
 ['빛차',0xe8c22e,1,['밤이 조금 밝아져요','밤이 많이 밝아져요','밤에도 낮처럼 환해요'],'#fff6a8'],
 ['양동차',0x2f9be8,2,['불이 나면 3초 뒤 꺼요','불이 나면 1.5초 뒤 끄고 물을 더 채워요','불이 나면 1초 뒤 끄고 물을 거의 채워요'],'#4ac8ff'],
@@ -593,7 +593,8 @@ const ea=at(S.ex);S.it.forEach(o=>{if(carD(ea,o)>.3)return;for(const d of[2,-2,3
 if(!S.over&&!S.ph){if(!rest){S.heat+=dt*(S.fire?1.3:.7*Math.pow(.7,cnt(2))*dm());if(S.heat>75)S.fire=1;if(S.heat>=100){S.heat=100;S.over=1;S.msg='물이 떨어져 엔진이 폭발했어요!'}
 const T4=(t,n=1)=>{tmr[t]=(tmr[t]||0)+dt*n;return tmr[t]};
 if(cnt(4)&&T4('a')>20){tmr.a=0;S.ci+=cnt(4)}
-if(cnt(6)&&T4('b',cnt(6))>6){tmr.b=0;if(S.cw>=2){S.cw-=2;S.ci++}}
+// 변환차: 제작칸에서 많은 쪽 1개를 적은 쪽으로. 2개 이상 차이 날 때만 하고, 아니면 차이가 날 때까지 기다림
+if(cnt(6)&&T4('b')>[0,20,12,8][cnt(6)]&&Math.abs(S.cw-S.ci)>1){tmr.b=0;const d=S.cw>S.ci?1:-1;S.cw-=d;S.ci+=d}
 if(cnt(7)&&T4('c',cnt(7))>40){tmr.c=0;const e=pt(S.pa.length-1),R7=2+cnt(7);for(let x=e[0]-R7;x<=e[0]+R7;x++)for(let z=e[1]-R7;z<=e[1]+R7;z++){const o=blk[x*100+z];if(o&&!S.rm[o.i]&&o.k!='hard'&&o.k!='water'&&Math.hypot(x-e[0],z-e[1])<R7+.2)S.rm[o.i]=1}S.v++}
 if(cnt(9)&&S.fire&&T4('d',cnt(9))>3){tmr.d=0;S.fire=0;S.heat=Math.min(S.heat,60-15*cnt(9))}
 if(cnt(13)&&T4('e',cnt(13))>3){tmr.e=0;const c=at(carPos(13)),R13=2.6+cnt(13);let g=0;for(let j=S.it.length-1;j>=0&&g<2;j--){const o=S.it[j];if((o.k=='wood'||o.k=='iron')&&Math.hypot(o.x-c.x,o.z-c.z)<R13){const t=Math.min(o.n,2-g);o.k=='wood'?S.cw+=t:S.ci+=t;o.n-=t;g+=t;if(o.n<1)S.it.splice(j,1)}}if(g)S.v++}
