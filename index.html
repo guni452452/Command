@@ -330,7 +330,7 @@ const CT=[['제작차',0x4f8fe0,1,['선로 제작이 2배 빨라져요','선로 
 ['브레이크차',0x7a4a9a,2,['열차가 20% 느려져요','열차가 36% 느려져요','열차가 49% 느려져요'],'#c06aff'],
 ['유령차',0xb9bfe0,2,['이 칸을 통과할 수 있어요','이 칸과 앞뒤 칸을 통과할 수 있어요','모든 칸을 통과할 수 있어요'],'#e8ecff'],
 ['수집차',0x3f8f4f,3,['이 칸 주변 나무·철을 3초마다 모아요','더 넓게 1.5초마다 모아요','아주 넓게 1초마다 모아요'],'#6fff8c'],
-['대포차',0x4a4d60,3,['이 칸 근처 나무·돌을 25초마다 캐요','이 칸 근처 나무·돌을 12초마다 캐요','이 칸 근처 나무·돌을 8초마다 캐요'],'#ff9a3a'],
+['대포차',0x4a4d60,3,['이 칸 근처 나무·돌을 20초마다 캐요','이 칸 근처 나무·돌을 8초마다 캐요','이 칸 근처 나무·돌을 4초마다 캐요'],'#ff9a3a'],
 ['슬롯머신차',0xd4a017,2,['도착 시 보너스 볼트 0~3','도착 시 보너스 볼트 0~6','도착 시 보너스 볼트 0~9'],'#ffe04a']];
 const cT=c=>c%100,cL=c=>(c/100|0)+1,PRC=(t,l)=>CT[t][2]*l,CN=c=>CT[cT(c)][0]+' '+'★'.repeat(cL(c)),CMX=10;
 // 버리면 그 열차에 쓴 볼트를 모두 더해 1개 뺀 만큼 돌려받음 (승급용 열차는 그 값에서 1개 뺌)
@@ -591,7 +591,7 @@ if(cnt(6)&&T4('b',cnt(6))>6){tmr.b=0;if(S.cw>=2){S.cw-=2;S.ci++}}
 if(cnt(7)&&T4('c',cnt(7))>40){tmr.c=0;const e=pt(S.pa.length-1),R7=2+cnt(7);for(let x=e[0]-R7;x<=e[0]+R7;x++)for(let z=e[1]-R7;z<=e[1]+R7;z++){const o=blk[x*100+z];if(o&&!S.rm[o.i]&&o.k!='hard'&&o.k!='water'&&Math.hypot(x-e[0],z-e[1])<R7+.2)S.rm[o.i]=1}S.v++}
 if(cnt(9)&&S.fire&&T4('d',cnt(9))>3){tmr.d=0;S.fire=0;S.heat=Math.min(S.heat,60-15*cnt(9))}
 if(cnt(13)&&T4('e',cnt(13))>3){tmr.e=0;const c=at(carPos(13)),R13=2.6+cnt(13);let g=0;for(let j=S.it.length-1;j>=0&&g<2;j--){const o=S.it[j];if((o.k=='wood'||o.k=='iron')&&Math.hypot(o.x-c.x,o.z-c.z)<R13){const t=Math.min(o.n,2-g);o.k=='wood'?S.cw+=t:S.ci+=t;o.n-=t;g+=t;if(o.n<1)S.it.splice(j,1)}}if(g)S.v++}
-if(cnt(14)&&T4('f',cnt(14))>25){tmr.f=0;const e=at(carPos(14));let b=null,bd2=7;for(const c in blk){const o=blk[c];if(!S.rm[o.i]&&(o.k=='tree'||o.k=='ore')){const d=Math.hypot(o.x-e.x,o.z-e.z);if(d<bd2){bd2=d;b=o}}}if(b)mine(b)}}
+if(cnt(14)&&T4('f')>[0,20,8,4][cnt(14)]){tmr.f=0;const e=at(carPos(14));let b=null,bd2=7;for(const c in blk){const o=blk[c];if(!S.rm[o.i]&&(o.k=='tree'||o.k=='ore')){const d=Math.hypot(o.x-e.x,o.z-e.z);if(d<bd2){bd2=d;b=o}}}if(b)mine(b)}}
 if(!S.busy&&S.cw>0&&S.ci>0){S.cw--;S.ci--;S.busy=1.5/(1+cnt(0))}else if(S.busy>0){S.busy-=dt;if(S.busy<=0){S.busy=0;S.rl++}}}}}
 if(mode=='game'&&(bc+=dt)>.1){bc=0;sync()}}
 // 바뀐 항목만 보내서 인터넷 사용량과 끊김을 줄임
