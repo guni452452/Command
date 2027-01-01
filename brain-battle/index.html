@@ -14,6 +14,7 @@ h1,h2{font-family:"Nanum Myeongjo",AppleMyungjo,Batang,serif;font-weight:800;lin
 h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(21px,3vw,28px);line-height:1.45}
 p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
+h1:focus,h2:focus{outline:none!important}
 :focus-visible{outline:3px solid #1c5bd8;outline-offset:3px}
 .go{background:var(--ink);color:#fff;border:0;border-radius:4px;min-height:54px;padding:12px 28px;font-weight:700;font-size:18px}
 .go:hover{background:#40343f}.go:disabled{background:#cfc4c8;color:#5e5258;cursor:default}
@@ -31,16 +32,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top strong{font-size:18px}
 #clock{font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 #tier{font-weight:700;color:var(--deep)}
-#fig{margin:22px auto;max-width:430px}#fig svg{display:block;width:100%;height:auto}#fig.wide{max-width:640px}
-#fig .nums{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:clamp(22px,4vw,32px);font-weight:700}
-.nums span{border-bottom:3px solid var(--ink);padding:0 10px}.nums .q{border-color:var(--pink);color:var(--deep)}
-#fig ul{margin:0;padding:16px 20px 16px 38px;border:1.5px solid var(--ink)}
-#opts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 20px}
-#opts button{background:#fff;border:2px solid #cdbfc4;border-radius:4px;min-height:60px;padding:8px 6px;font-weight:600;font-size:17px;display:grid;justify-items:center;align-content:center;gap:6px}
-#opts svg{width:100%;max-width:84px;display:block}
+#fig{margin:16px 0 20px}#fig svg{display:block;width:100%;height:auto}
+.q{white-space:pre-line}#body{font-size:18px;line-height:1.7;margin-bottom:22px}#hint{background:var(--pale);padding:12px 16px;margin-bottom:18px;font-weight:600}
+#opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 20px}
+#opts button{background:#fff;border:2px solid #cdbfc4;border-radius:4px;min-height:56px;padding:8px 14px;font-weight:600;font-size:17px;display:flex;align-items:center;gap:12px;text-align:left}
 #opts button:hover{border-color:var(--pink)}
 #opts button[aria-pressed=true]{border-color:var(--ink);background:var(--pale)}
-.bub{display:inline-grid;place-items:center;width:20px;height:30px;border:1.5px solid var(--pink);border-radius:10px;color:var(--deep);font-size:13px;line-height:1;background:#fff}
+.bub{flex:none;display:inline-grid;place-items:center;width:20px;height:30px;border:1.5px solid var(--pink);border-radius:10px;color:var(--deep);font-size:13px;line-height:1;background:#fff}
 [aria-pressed=true]>.bub,.bub.on{background:var(--ink);border-color:var(--ink);color:#fff}
 #omr{background:var(--paper);border-top:14px solid var(--deep);padding:16px;box-shadow:8px 8px 0 var(--deep)}
 #omr h3{margin:0 0 8px;color:var(--deep);font-size:16px}
@@ -60,28 +58,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .facts{display:flex;flex-wrap:wrap;gap:10px 36px;border-block:3px double var(--ink);padding:14px 0;margin-bottom:20px}
 .facts b{font-size:24px;display:block;line-height:1.3}
 #marks details{border-bottom:1px solid #ddcdd2}
-#marks summary{display:grid;grid-template-columns:44px 1fr 92px 130px 84px;gap:8px;align-items:center;min-height:48px;cursor:pointer;list-style:none}
+#marks summary{display:grid;grid-template-columns:44px 1fr 92px 170px 84px;gap:8px;align-items:center;min-height:48px;cursor:pointer;list-style:none}
 #marks summary::-webkit-details-marker{display:none}
 #marks summary span:last-child{text-align:right;font-weight:700}
-#marks details p{padding:4px 0 16px 52px}
+#marks details p{padding:4px 0 12px 52px}
 .ox{font-weight:700;color:var(--deep)}
 .note{font-size:14px;color:#594d53;margin:20px 0;max-width:72ch}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){#exam{grid-template-columns:1fr}#omr{max-width:none}}
-@media(max-width:640px){#intro .paper,.res{grid-template-columns:1fr}#opts.text{grid-template-columns:1fr}#opts.text button{display:flex;justify-content:flex-start;gap:14px;padding:8px 14px;min-height:50px}#opts:not(.text){grid-template-columns:repeat(3,1fr)}
+@media(max-width:640px){#intro .paper,.res{grid-template-columns:1fr}#opts{grid-template-columns:1fr}
 #marks summary{grid-template-columns:34px 1fr 70px;padding:8px 0}#marks summary span:nth-child(4){grid-column:2}#marks details p{padding-left:42px}.paper{box-shadow:5px 5px 0 var(--deep)}}
 </style></head><body><main>
 <section id="intro"><div class="paper">
 <div><h1>브레인 배틀 IQ 10</h1>
-<p class="lead">열 문제, 제한 시간은 없습니다. 대신 얼마나 고민했는지 전부 기록됩니다. 빨리 맞힐수록, 어려운 문제를 맞힐수록 점수가 커집니다.</p>
+<p class="lead">열 문제, 제한 시간은 없습니다. 대신 얼마나 고민했는지 전부 기록됩니다. 빨리 맞힐수록, 어려운 문제를 맞힐수록 점수가 커집니다. 힌트를 보면 점수가 깎입니다.</p>
 <ul class="tiers"><li><b>1티어</b>1분 이내<br><span class="star">★★★★</span></li><li><b>2티어</b>1분 20초<br><span class="star">★★★</span></li><li><b>3티어</b>5분 미만<br><span class="star">★★</span></li><li><b>4티어</b>5분 이상<br><span class="star">★</span></li></ul>
 <button class="go" id="start">시험 시작</button></div>
 <svg id="brain" viewBox="0 0 420 408" role="img" aria-label="OMR 답안지의 까맣게 칠한 칸들이 뇌 모양을 이룬 그림"></svg>
 </div></section>
 <section id="exam" hidden><div class="paper">
 <div class="top"><div><strong id="no"></strong><br><span id="level"></span></div><div><span id="clock" role="timer">0:00</span> <span id="tier"></span></div></div>
-<h2 id="ask" tabindex="-1"></h2><div id="fig"></div><div id="opts"></div>
-<button class="go" id="submit">답안 제출</button>
+<h2 id="ask" tabindex="-1"></h2><div id="fig"></div><p id="body" class="q"></p><div id="opts"></div>
+<p id="hint" role="status" hidden></p><div class="acts"><button class="go" id="submit">답안 제출</button><button class="ghost" id="hintBtn">힌트 보기 (점수 -30%)</button></div>
 <div id="stamp" role="status" hidden><div><strong id="verdict"></strong><span id="gain"></span></div><button class="go" id="next">다음 문제</button></div>
 </div><aside id="omr" aria-label="답안지"></aside></section>
 <section id="result" hidden><div class="paper">
@@ -89,74 +87,82 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="res"><div><p>예측 IQ</p><div id="iq"></div><p id="range"></p></div><div><svg id="curve" viewBox="0 0 560 250" role="img" aria-label="IQ 분포에서 내 위치"></svg><p class="say" id="say"></p></div></div>
 <div class="facts" id="facts"></div><div id="marks"></div>
 <p class="note">맞힌 문제의 난이도와 풀이 시간을 문항반응이론(IRT) 방식으로 계산한 추정치입니다. 상위 퍼센트는 평균 100, 표준편차 15인 IQ 분포를 기준으로 합니다. 문항 난이도는 실제 한국인 표본으로 검증한 값이 아니므로 공식 지능검사를 대신하지 않습니다.</p>
-<div class="acts"><button class="go" id="copy">결과 복사</button><button class="ghost" id="again">다시 풀기</button></div>
+<div class="acts"><button class="go" id="copy">내 결과 공유하기</button><button class="ghost" id="again">다시 풀기</button></div>
 </div></section>
 </main><script>{
-const $=i=>document.getElementById(i),K='brain-battle-v1',I='#19151a',P='#ee5c7c';
+const $=i=>document.getElementById(i),K='brain-battle-v2',BK='brain-battle-best-iq',I='#19151a',P='#ee5c7c';
 const svg=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg>`;
-// 3x3 행렬: 마지막 칸은 물음표
-const grid=f=>svg(312,312,Array.from({length:9},(_,n)=>{const x=6+n%3*100,y=6+(n/3|0)*100;
-  return `<rect x="${x}" y="${y}" width="100" height="100" fill="${n==8?'#ffe9ed':'#fff'}" stroke="${I}" stroke-width="2"/>`+(n==8?`<text x="${x+50}" y="${y+66}" font-size="46" font-weight="700" text-anchor="middle" fill="#a81840">?</text>`:`<g transform="translate(${x},${y})">${f(n/3|0,n%3)}</g>`)}).join(''));
-const arrow=a=>`<g transform="rotate(${a} 50 50)"><path d="M50 82V30" stroke="${I}" stroke-width="9"/><path d="M50 12 72 42H28z" fill="${I}"/></g>`;
-const shape=(s,n,f)=>{const at=[[[50,50]],[[28,50],[72,50]],[[50,27],[27,70],[73,70]]][n-1],c=[['#fff'],[P],[I]][f][0];
-  return at.map(([x,y])=>`<g transform="translate(${x},${y})" fill="${c}" stroke="${I}" stroke-width="3">${['<circle r="16"/>','<rect x="-15" y="-15" width="30" height="30"/>','<path d="M0-18 18 14H-18z"/>'][s]}</g>`).join('')};
-const spokes=m=>Array.from({length:8},(_,i)=>m>>i&1?`<path d="M50 50V12" stroke="${I}" stroke-width="7" stroke-linecap="round" transform="rotate(${i*45} 50 50)"/>`:'').join('')+`<circle cx="50" cy="50" r="5" fill="${P}"/>`;
-const pol=(r,a)=>[50+r*Math.sin(a*Math.PI/180),50-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));
-const dial=(d,q,n)=>{const[x,y]=pol(40,d*45),[u,v]=[[66,20],[66,66],[20,66],[20,20]][q];
-  return `<circle cx="50" cy="50" r="40" fill="#fff" stroke="${I}" stroke-width="2"/><polygon points="${Array.from({length:n},(_,i)=>pol(13,i*360/n)).join(' ')}" fill="none" stroke="${I}" stroke-width="3"/><rect x="${u}" y="${v}" width="14" height="14" fill="${P}" stroke="${I}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="8" fill="${I}"/>`};
-const nums=a=>`<div class="nums">${a.map(n=>`<span>${n}</span>`).join('')}<span class="q">?</span></div>`;
-const list=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
-const pic=s=>svg(100,100,s);
-const X=[0b10010110,0b01010011,0b00111001,0b11001010],xr=(r,c)=>{const R=k=>[X[k*2],X[k*2+1],X[k*2]^X[k*2+1]];return r<2?R(r)[c]:R(0)[c]^R(1)[c]},XA=xr(2,2);
-const cube=()=>{let s='';const p=(a,b,c)=>[160+(a-b)*32,20+(a+b)*18.5+c*36],q=(l,f)=>s+=`<polygon points="${l.map(v=>p(...v)).join(' ')}" fill="${f}" stroke="${I}" stroke-width="2"/>`;
-  for(let i=0;i<4;i++)for(let j=0;j<4;j++){q([[i,j,0],[i+1,j,0],[i+1,j+1,0],[i,j+1,0]],'#ffc2ce');q([[i,4,j],[i+1,4,j],[i+1,4,j+1],[i,4,j+1]],P);q([[4,i,j],[4,i+1,j],[4,i+1,j+1],[4,i,j+1]],'#a81840')}return svg(320,330,s)};
-// b: 가정한 난이도(표준편차 단위), p: 배점
+const el=(d,f='none',w=3)=>`<path d="${d}" fill="${f}" stroke="${I}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const tx=(x,y,t,z=18,f=I)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" fill="${f}">${t}</text>`;
+const D='#a81840',L='#ffc2ce',range=n=>[...Array(n).keys()];
+const man=(x,y,c,t)=>el(`M${x-36} ${y+92}v-16q0-30 36-30t36 30v16z`,c)+`<circle cx="${x}" cy="${y+22}" r="21" fill="#fff" stroke="${I}" stroke-width="3"/><circle cx="${x-7}" cy="${y+22}" r="2.5"/><circle cx="${x+7}" cy="${y+22}" r="2.5"/>`+tx(x,y+82,t,20,c===D?'#fff':I);
+const dice=(x,y,n,a)=>`<g transform="translate(${x},${y}) rotate(${a})"><rect x="-43" y="-37" width="92" height="92" rx="16" fill="${D}"/><rect x="-46" y="-46" width="92" height="92" rx="16" fill="#fff" stroke="${I}" stroke-width="3"/>${n.map(([u,v])=>`<circle cx="${u*25}" cy="${v*25}" r="8.5" fill="${I}"/>`).join('')}</g>`;
+// 문제별 그림 (정답을 암시하지 않는다)
+const F={
+suspects:svg(480,170,`<rect width="480" height="170" fill="#ffe9ed"/>${[30,60,90,120].map(y=>`<path d="M0 ${y}H480" stroke="${P}"/>`).join('')}${['A','B','C','D'].map((t,i)=>man(75+i*110,[52,34,58,42][i],[P,'#fff',L,D][i],t)).join('')}<path d="M0 145H480V170H0z" fill="${I}"/>`),
+books:svg(480,170,`<rect width="480" height="170" fill="#ffe9ed"/>${[['A',46,118,P],['B',58,100,'#fff'],['C',40,126,D],['D',64,92,L],['E',50,110,'#fff']].map(([t,w,h,c],i)=>{const x=68+i*72;return `<rect x="${x}" y="${145-h}" width="${w}" height="${h}" fill="${c}" stroke="${I}" stroke-width="3"/><path d="M${x} ${145-h+16}h${w}M${x} 129h${w}" stroke="${I}" stroke-width="2"/>`+tx(x+w/2,145-h/2+8,t,22,c===D?'#fff':I)}).join('')}<path d="M0 145H480V160H0z" fill="${I}"/>`),
+lock:svg(480,170,`<rect width="480" height="170" fill="#ffe9ed"/><path d="M190 80V52a50 42 0 0 1 100 0V80" fill="none" stroke="${I}" stroke-width="15"/><rect x="134" y="72" width="212" height="88" rx="10" fill="${P}" stroke="${I}" stroke-width="3"/>${[0,1,2].map(i=>`<rect x="${152+i*62}" y="88" width="52" height="56" rx="5" fill="#fff" stroke="${I}" stroke-width="3"/>`+tx(178+i*62,128,'?',34,D)).join('')}`),
+clock:svg(480,210,`<rect width="480" height="210" fill="#ffe9ed"/><circle cx="246" cy="111" r="92" fill="${D}"/><circle cx="240" cy="105" r="92" fill="#fff" stroke="${I}" stroke-width="5"/>${range(12).map(i=>{const a=(i+1)*Math.PI/6;return tx((240+74*Math.sin(a)).toFixed(1),(111-74*Math.cos(a)).toFixed(1),i+1,17)}).join('')}<path d="M240 105H282" stroke="${I}" stroke-width="9" stroke-linecap="round"/><path d="M240 105V52" stroke="${P}" stroke-width="6" stroke-linecap="round"/><circle cx="240" cy="105" r="7" fill="${I}"/>`),
+bridge:svg(480,190,`<rect width="480" height="190" fill="${I}"/><circle cx="420" cy="36" r="18" fill="${L}"/><path d="M0 120H205V190H0zM400 120H480V190H400z" fill="${D}"/><path d="M200 112Q302 146 405 112" fill="none" stroke="${L}" stroke-width="9"/><path d="M200 78Q302 112 405 78M200 78V112M251 92V124M302 96V129M353 92V124M405 78V112" fill="none" stroke="${L}" stroke-width="3"/><path d="M196 92 300 60V128z" fill="#ffe9ed" opacity=".3"/>${[1,3,6,8].map((m,i)=>`<circle cx="${30+i*46}" cy="66" r="12" fill="#fff"/><path d="M${13+i*46} 120V100q0-18 17-18t17 18v20z" fill="${i%2?'#fff':P}"/>`+tx(30+i*46,111,m+'분',14)).join('')}<rect x="186" y="88" width="16" height="8" fill="#fff"/>`),
+bulbs:svg(480,200,`<rect width="480" height="200" fill="${I}"/>${range(100).map(i=>{const x=24+i%20*22.7,y=28+(i/20|0)*36;return `<circle cx="${x.toFixed(1)}" cy="${y}" r="8" fill="#473b45" stroke="${L}" stroke-width="1.5"/><rect x="${(x-3.5).toFixed(1)}" y="${y+8}" width="7" height="6" fill="${P}"/>`}).join('')}`),
+hats:svg(480,190,`<rect width="480" height="190" fill="#ffe9ed"/>${['A','B','C'].map((t,i)=>{const x=110+i*130,y=72;return man(x,y,[P,L,'#fff'][i],t)+el(`M${x-34} ${y+8}h68M${x-21} ${y+8}v-42h42v42z`,'#d9c9ce',4)+tx(x,y-5,'?',24,D)}).join('')}<path d="M152 96H196M282 96H326" stroke="${D}" stroke-width="3" stroke-dasharray="6 5"/><path d="M194 89l12 7-12 7zM324 89l12 7-12 7z" fill="${D}"/><path d="M0 164H480V190H0z" fill="${I}"/>`),
+dice:svg(480,180,`<rect width="480" height="180" fill="${P}"/>${dice(165,90,[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]],-10)}${dice(315,92,[],9)}<g transform="rotate(9 315 92)">${tx(315,110,'?',50,D)}</g>`),
+board:svg(480,300,`<rect width="480" height="300" fill="#ffe9ed"/>${range(64).filter(i=>i!==0&&i!==63).map(i=>`<rect x="${84+i%8*33}" y="${18+(i/8|0)*33}" width="33" height="33" fill="#fff" stroke="${I}" stroke-width="2"/>`).join('')}<path d="M84 18h33v33H84zM315 249h33v33h-33z" fill="none" stroke="${P}" stroke-width="2" stroke-dasharray="5 4"/><rect x="378" y="110" width="66" height="33" fill="${D}" stroke="${I}" stroke-width="2"/><rect x="394" y="165" width="33" height="66" fill="${D}" stroke="${I}" stroke-width="2"/>`),
+boxes:svg(480,200,`<rect width="480" height="200" fill="#ffe9ed"/>${range(60).map(i=>{const x=18+i%12*37.3,y=16+(i/12|0)*35;return `<rect x="${x.toFixed(1)}" y="${y}" width="33" height="29" fill="${[L,P,'#fff'][(i*7+(i/12|0))%3]}" stroke="${I}" stroke-width="2"/><path d="M${(x+12).toFixed(1)} ${y}v9h9v-9" fill="none" stroke="${I}" stroke-width="2"/>`}).join('')}<rect x="150" y="68" width="180" height="62" fill="${I}"/>${tx(240,109,'상자 1000개',26,'#fff')}`)};
+// b: 가정한 난이도(표준편차 단위), p: 배점, c: 정답 번호, h: 힌트, e: 해설
 const Q=[
-{k:'수 추리',b:-2.2,p:20,t:'빈칸에 들어갈 수는?',f:nums([3,6,12,24]),o:['36','42','48','54','60'],a:2,e:'앞의 수에 2를 곱합니다. 24 × 2 = 48.'},
-{k:'언어 유추',b:-1.7,p:30,t:'‘의사 : 병원’과 같은 관계가 되려면, ‘판사 : ( )’의 빈칸은?',f:'',o:['법전','재판','변호사','법원','판결'],a:3,e:'직업과 그 직업인이 일하는 장소의 관계입니다.'},
-{k:'도형 행렬',b:-1.1,p:50,t:'규칙에 따라 물음표에 들어갈 그림은?',f:grid((r,c)=>arrow(r*90+c*45)),o:[225,315,270,90,0].map(a=>pic(arrow(a))),a:2,e:'오른쪽으로 갈 때마다 45도, 아래로 갈 때마다 90도씩 시계 방향으로 돕니다.'},
-{k:'논리 추론',b:-.5,p:80,t:'다섯 명이 달리기를 했고 동점은 없습니다. 4등은 누구인가요?',f:list(['나은은 3등이다.','가온은 나은보다 먼저 들어왔다.','라온은 가온보다 늦게 들어왔다.','다온은 라온 바로 다음에 들어왔다.','마루는 1등도 5등도 아니다.']),o:['가온','라온','나은','마루','다온'],a:1,e:'라온과 다온은 연달아 들어왔고 라온은 가온보다 늦으므로 4, 5등입니다. 마루는 1등이 아니므로 2등, 가온이 1등입니다.'},
-{k:'도형 행렬',b:0,p:120,t:'모양, 개수, 색의 규칙을 모두 만족하는 그림은?',f:grid((r,c)=>shape((r+c)%3,(r+2*c)%3+1,c)),o:[[1,1,1],[2,1,2],[1,2,2],[1,1,2],[0,1,2]].map(v=>pic(shape(...v))),a:3,e:'가로줄마다 세 모양과 세 개수가 한 번씩 나오고, 색은 세로줄마다 같습니다. 남은 것은 검은 사각형 한 개입니다.'},
-{k:'수 추리',b:.5,p:170,t:'빈칸에 들어갈 수는?',f:nums([1,2,6,15,31,56]),o:['81','87','92','96','105'],a:2,e:'차이가 1, 4, 9, 16, 25로 제곱수입니다. 다음 차이는 36이므로 56 + 36 = 92.'},
-{k:'공간 지각',b:1,p:240,t:'겉면을 모두 칠한 정육면체를 그림처럼 64조각으로 잘랐습니다. 정확히 두 면만 칠해진 조각은 몇 개인가요?',f:cube(),o:['8개','16개','20개','24개','32개'],a:3,e:'두 면이 칠해진 조각은 꼭짓점을 뺀 모서리에 있습니다. 모서리 12개 × 2조각 = 24개.'},
-{k:'논리 추론',b:1.4,p:330,t:'다섯 명은 각각 늘 진실만 말하거나 늘 거짓만 말합니다. 진실을 말하는 사람은?',f:list(['가: 우리 중 거짓말쟁이는 정확히 1명이다.','나: 우리 중 거짓말쟁이는 정확히 2명이다.','다: 우리 중 거짓말쟁이는 정확히 3명이다.','라: 우리 중 거짓말쟁이는 정확히 4명이다.','마: 우리 중 거짓말쟁이는 정확히 5명이다.']),o:['가','나','다','라','마'],a:3,e:'서로 모순이라 참은 많아야 하나입니다. 모두 거짓이면 ‘마’가 참이 되어 모순이므로, 한 명만 참이고 거짓말쟁이는 4명입니다.'},
-{k:'도형 행렬',b:1.9,p:450,t:'규칙에 따라 물음표에 들어갈 그림은?',f:grid((r,c)=>spokes(xr(r,c))),o:[XA^1,XA^16,XA^130,XA^40,XA].map(m=>pic(spokes(m))),a:4,e:'첫째와 둘째 칸을 겹쳐서 한쪽에만 있는 선은 남기고, 양쪽에 다 있는 선은 지우면 셋째 칸이 됩니다. 세로도 같습니다.'},
-{k:'복합 규칙',b:2.5,p:600,t:'왼쪽 위부터 차례로 변합니다. 여섯 번째 그림은?',f:svg(312,212,[0,1,3,6,2,0].map((d,i)=>{const x=6+i%3*100,y=6+(i/3|0)*100;return `<g transform="translate(${x},${y})"><rect width="100" height="100" fill="${i==5?'#ffe9ed':'#fff'}" stroke="${I}" stroke-width="2"/>${i==5?'<text x="50" y="66" font-size="46" font-weight="700" text-anchor="middle" fill="#a81840">?</text>':dial(d,(8-i)%4,3+i%3)}</g>`}).join('')),o:[[7,3,5],[6,3,5],[7,1,5],[7,3,3],[5,3,5]].map(v=>pic(dial(...v))),a:0,e:'검은 점은 시계 방향으로 1, 2, 3, 4, 5칸씩 이동합니다. 분홍 사각형은 시계 반대 방향으로 한 칸씩 돌고, 가운데 도형은 삼각형, 사각형, 오각형을 반복합니다.'}];
+{b:-1.2,p:30,f:F.suspects,title:"범인은 누구?",type:"진실과 거짓",q:"A, B, C, D 중 한 명만 보물을 훔쳤다. 네 사람의 말 중 정확히 하나만 참이다.\n\nA: B가 훔쳤다.\nB: D가 훔쳤다.\nC: 나는 훔치지 않았다.\nD: B의 말은 거짓이다.\n\n보물을 훔친 사람은?",a:["A","B","C","D"],c:2,h:"B와 D의 말은 서로 반대야. 그중 정확히 하나는 참이야.",e:"B와 D 중 하나는 반드시 참이므로 A와 C는 거짓이어야 해. C가 자신이 훔치지 않았다고 거짓말했으므로 범인은 C야."},
+{b:-0.8,p:50,f:F.books,title:"책꽂이의 규칙",type:"조합 추론",q:"서로 다른 책 A, B, C, D, E를 한 줄로 배열한다. A와 B는 반드시 붙어 있어야 하고, C와 D는 서로 붙어 있으면 안 된다. 가능한 배열은 몇 가지일까?",a:["12가지","24가지","36가지","48가지"],c:1,h:"붙어 있는 A와 B를 한 묶음으로 생각해 봐.",e:"A와 B를 묶으면 4!×2=48가지. C와 D도 붙는 경우는 3!×2×2=24가지. 따라서 48−24=24가지야."},
+{b:-0.4,p:80,f:F.lock,title:"비밀번호 해킹",type:"단서 해독",q:"서로 다른 숫자로 이루어진 세 자리 비밀번호를 찾아라. 각 단서의 개수는 정확하다.\n\n682 — 숫자 하나만 맞고 위치도 맞다.\n614 — 숫자 하나만 맞지만 위치는 틀리다.\n206 — 숫자 두 개만 맞지만 위치는 모두 틀리다.\n738 — 맞는 숫자가 없다.\n780 — 숫자 하나만 맞지만 위치는 틀리다.",a:["042","062","204","420"],c:0,h:"738에서 7, 3, 8을 제외하고 0이 들어갈 자리를 찾아 봐.",e:"7, 3, 8은 제외. 0은 포함되지만 2·3번째에 올 수 없으므로 첫 번째. 682와 206으로 2가 세 번째임을 알 수 있고 614에서 4가 두 번째. 정답은 042야."},
+{b:0,p:120,f:F.clock,title:"두 바늘의 만남",type:"수리 추론",q:"시계가 정확히 3시를 가리킨다. 시침과 분침이 일정한 속도로 연속해서 움직일 때, 이후 두 바늘이 처음 겹치는 시각은 약 몇 시 몇 분 몇 초일까?",a:["3시 15분 00초","3시 15분 30초","3시 16분 22초","3시 18분 00초"],c:2,h:"분침뿐 아니라 시침도 움직인다는 걸 기억해.",e:"두 바늘의 상대 속도는 분당 6−0.5=5.5도. 처음 90도 차이이므로 90÷5.5=약 16분 22초야."},
+{b:0.4,p:170,f:F.bridge,title:"어둠 속의 다리",type:"최적 경로",q:"네 사람이 다리를 건너는 데 각각 1분, 3분, 6분, 8분이 걸린다. 다리에는 최대 두 명만 올라갈 수 있고, 건널 때 손전등 하나를 반드시 가져가야 한다. 두 사람이 함께 건너면 느린 사람의 시간이 걸린다. 모두 건너는 최소 시간은?",a:["17분","18분","19분","20분"],c:1,h:"가장 빠른 사람이 매번 데려다주는 방법이 최선일까?",e:"1·3분 사람이 건넌 뒤 1분 사람이 돌아오고, 6·8분 사람이 건너고, 3분 사람이 돌아온 뒤 1·3분 사람이 건너면 3+1+8+3+3=18분이야."},
+{b:0.8,p:230,f:F.bulbs,title:"100개의 전구",type:"숨은 규칙",q:"1번부터 100번까지 전구 100개가 모두 꺼져 있다. 1번째 사람은 모든 전구의 상태를 바꾸고, 2번째 사람은 2의 배수, 3번째 사람은 3의 배수 전구의 상태를 바꾼다. 같은 방식으로 100번째 사람까지 진행하면 마지막에 켜진 전구는 몇 개일까?",a:["10개","25개","50개","11개"],c:0,h:"각 전구는 자기 번호의 약수 개수만큼 상태가 바뀌어.",e:"약수는 보통 쌍을 이루지만 완전제곱수는 가운데 약수가 한 번만 등장해. 약수가 홀수 개인 1²~10²만 켜져 총 10개야."},
+{b:1.1,p:300,f:F.hats,title:"세 사람의 모자",type:"역추론",q:"검은 모자 3개, 흰 모자 2개 중 3개를 A, B, C가 하나씩 썼다. A는 B와 C를 보고, B는 C만 보며, C는 아무도 볼 수 없다. 모두 재고 수를 알고 앞사람의 말을 듣는다.\n\nA: 내 모자 색을 모르겠어.\nB: 나도 모르겠어.\nC: 이제 내 모자 색을 알겠어.\n\nC의 모자 색은?",a:["흰색","검은색","두 색 모두 가능","A의 모자 색을 알아야 함"],c:1,h:"A가 모른다는 사실은 B와 C의 모자 색에 관한 단서야.",e:"A가 모른다면 B와 C가 모두 흰색일 수 없어. C가 흰색이라면 B는 자신이 검은색임을 알았을 거야. B도 모른다고 했으므로 C는 검은색이야."},
+{b:1.5,p:390,f:F.dice,title:"두 개의 주사위",type:"확률 추론",q:"공정한 주사위 두 개를 독립적으로 던졌다. 결과에서 적어도 하나가 6이라는 조건이 성립한다는 것을 알았다. 두 주사위가 모두 6일 확률은?",a:["1/6","1/12","1/11","1/36"],c:2,h:"첫 번째와 두 번째 주사위를 구분하고, 6이 하나 이상 나오는 경우만 세어 봐.",e:"첫째가 6인 6가지와 둘째가 6인 6가지에서 (6,6)의 중복 하나를 빼면 11가지. 이 중 두 주사위 모두 6은 1가지야."},
+{b:1.9,p:490,f:F.board,title:"격자판의 비밀",type:"공간 논리",q:"8×8 격자판에서 서로 대각선으로 마주 보는 두 모서리 칸을 제거했다. 남은 62칸을 1×2 직사각형 블록으로 빈틈없이 덮으려 한다. 블록은 회전할 수 있지만 겹치거나 자를 수 없다. 가능한가?",a:["가로 블록만으로 가능","세로 블록만으로 가능","가로·세로를 섞으면 가능","어떤 방식으로도 불가능"],c:3,h:"칸을 흑백으로 번갈아 칠한 격자판을 상상해 봐.",e:"대각선 모서리 두 칸은 같은 색이야. 남은 칸은 30개와 32개로 색의 수가 달라. 각 블록은 두 색을 하나씩 덮으므로 불가능해."},
+{b:2.3,p:640,f:F.boxes,title:"1000개의 상자",type:"정보 추론",q:"1000개 상자 중 정확히 하나에 특수 물질이 있다. 센서는 여러 상자의 샘플을 한꺼번에 검사해 특수 물질이 조금이라도 있으면 양성, 없으면 음성으로 표시한다. 각 센서는 한 번만 사용하고 모든 검사를 동시에 진행한다. 샘플을 여러 센서에 나눌 수 있다. 상자를 반드시 찾기 위한 최소 센서 수는?",a:["9개","10개","20개","32개"],c:1,h:"센서 n개로 만들 수 있는 양성·음성 결과 조합의 수를 생각해 봐.",e:"9개는 2⁹=512가지, 10개는 2¹⁰=1024가지 결과를 구분해. 각 상자에 고유한 이진 번호를 부여하고 해당 센서 조합에 샘플을 넣으면 정답 상자를 찾을 수 있어."}];
 const T=[{m:1,s:.25},{m:.85,s:.1},{m:.65,s:-.1},{m:.4,s:-.35}];
 const tier=s=>s<=60?0:s<=80?1:s<300?2:3;
-const score=(q,ok,s)=>ok?Math.round(q.p*T[tier(s)].m):0;
+// 힌트를 보면 점수 30%와 별 1개를 잃는다
+const score=(q,x)=>x.c===q.c?Math.round(q.p*T[tier(x.s)].m*(x.h?.7:1)):0;
+const star=(q,x)=>x.c===q.c?Math.max(1,4-tier(x.s)-(x.h?1:0)):0;
 const stars=n=>'★'.repeat(n)+'☆'.repeat(4-n);
 const fmt=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 // 3모수 IRT + 정규 사전분포의 사후평균. 빨리 맞히면 더 어려운 문항을 맞힌 것으로 본다.
-const estimate=A=>{let w=0,m=0,v=0;for(let t=-4;t<=4;t+=.02){let L=Math.exp(-t*t/2);A.forEach((x,i)=>{const ok=x.c===Q[i].a,b=Q[i].b+(ok?T[tier(x.s)].s:0),p=.2+.8/(1+Math.exp(-1.7*(t-b)));L*=ok?p:1-p});w+=L;m+=L*t;v+=L*t*t}
+const estimate=A=>{let w=0,m=0,v=0;for(let t=-4;t<=4;t+=.02){let L=Math.exp(-t*t/2);A.forEach((x,i)=>{const ok=x.c===Q[i].c,b=Q[i].b+(ok?T[tier(x.s)].s:0)-(x.h?.4:0),p=.25+.75/(1+Math.exp(-1.7*(t-b)));L*=ok?p:1-p});w+=L;m+=L*t;v+=L*t*t}
   m/=w;v=Math.sqrt(v/w-m*m);return{iq:Math.round(100+15*m),sd:Math.round(15*v)}};
 const top=iq=>{const z=(iq-100)/15,x=Math.abs(z),t=1/(1+.2316419*x),q=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return 100*(z>0?q:1-q)};
 const pct=p=>p<10?p.toFixed(1):String(Math.round(p));
-let st={on:0,A:[],el:0,pick:-1},base=0,tick,locked=false;
+let st={on:0,A:[],el:0,pick:-1,h:0},base=0,tick,locked=false;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
 const now=()=>(performance.now()-base)/1000;
 const show=id=>['intro','exam','result'].forEach(x=>$(x).hidden=x!==id);
-function omr(){const i=st.A.length-(locked?1:0);$('omr').innerHTML='<h3>답안지</h3>'+Q.map((q,n)=>{const a=st.A[n],c=a?a.c:n===i?st.pick:-1;return `<div class="row${n===i?' now':''}"><b>${n+1}</b>${[0,1,2,3,4].map(k=>`<span class="bub${k===c?' on':''}">${k+1}</span>`).join('')}<span class="star">${a?stars(a.c===q.a?4-tier(a.s):0):''}</span></div>`}).join('')}
+function omr(){const i=st.A.length-(locked?1:0);$('omr').innerHTML='<h3>답안지</h3>'+Q.map((q,n)=>{const a=st.A[n],c=a?a.c:n===i?st.pick:-1;return `<div class="row${n===i?' now':''}"><b>${n+1}</b>${[0,1,2,3].map(k=>`<span class="bub${k===c?' on':''}">${k+1}</span>`).join('')}<span class="star">${a?stars(star(q,a)):''}</span></div>`}).join('')}
 function time(){st.el=now();$('clock').textContent=fmt(st.el);$('tier').textContent=`${tier(st.el)+1}티어`}
 function choose(k){if(locked)return;st.pick=k;[...$('opts').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===k));$('submit').disabled=k<0;omr();save()}
 function ask(focus){locked=false;const i=st.A.length,q=Q[i];if(!q)return result(focus);show('exam');
-  $('no').textContent=`${i+1}번 / 10 · ${q.k}`;$('level').innerHTML=`난이도 ${Math.floor(i/2)+1}단계 · 배점 ${q.p}점`;$('ask').textContent=q.t;$('fig').innerHTML=q.f;$('fig').hidden=!q.f;
-  $('opts').className=q.o[0][0]==='<'?'':'text';$('opts').innerHTML=q.o.map((o,k)=>`<button aria-pressed="false" aria-label="${k+1}번${o[0]==='<'?' 그림':' '+o}"><span class="bub">${k+1}</span>${o[0]==='<'?o:`<span>${o}</span>`}</button>`).join('');
+  $('no').textContent=`${i+1}번 / 10 · ${q.type}`;$('level').innerHTML=`난이도 ${Math.floor(i/2)+1}단계 · 배점 ${q.p}점`;$('ask').textContent=q.title;$('body').textContent=q.q;$('fig').innerHTML=q.f;$('hint').textContent=st.h?'힌트: '+q.h:'';$('hint').hidden=!st.h;$('hintBtn').hidden=!!st.h;
+  $('opts').innerHTML=q.a.map((o,k)=>`<button aria-pressed="false"><span class="bub">${k+1}</span><span>${o}</span></button>`).join('');
   [...$('opts').children].forEach((b,k)=>b.onclick=()=>choose(k));$('stamp').hidden=true;$('submit').hidden=false;
   base=performance.now()-st.el*1000;choose(st.pick);time();clearInterval(tick);tick=setInterval(()=>{time();save()},250);
   if(focus){scrollTo(0,0);$('ask').focus({preventScroll:true})}}
-$('submit').onclick=()=>{if(locked||st.pick<0)return;time();clearInterval(tick);const i=st.A.length,q=Q[i],s=st.el,ok=st.pick===q.a,t=tier(s);locked=true;st.A.push({c:st.pick,s});st.el=0;st.pick=-1;save();omr();
-  $('submit').hidden=true;$('stamp').hidden=false;$('stamp').className=ok?'':'no';$('verdict').textContent=ok?`정답 +${score(q,ok,s)}점`:'오답 0점';$('gain').innerHTML=ok?`${fmt(s)} 고민 · ${t+1}티어 <span class="star">${stars(4-t)}</span>`:`${fmt(s)} 고민 · 해설은 성적표에서 볼 수 있습니다`;$('next').textContent=i===9?'성적표 보기':'다음 문제';$('next').focus()};
+$('submit').onclick=()=>{if(locked||st.pick<0)return;time();clearInterval(tick);const i=st.A.length,q=Q[i],s=st.el,x={c:st.pick,s,h:st.h},ok=x.c===q.c,t=tier(s);locked=true;st.A.push(x);st.el=0;st.pick=-1;st.h=0;save();omr();
+  $('submit').hidden=$('hintBtn').hidden=true;$('stamp').hidden=false;$('stamp').className=ok?'':'no';$('verdict').textContent=ok?`정답 +${score(q,x)}점`:'오답 0점';$('gain').innerHTML=ok?`${fmt(s)} 고민 · ${t+1}티어 <span class="star">${stars(star(q,x))}</span>${x.h?' · 힌트 사용':''}`:`${fmt(s)} 고민 · 해설은 성적표에서 볼 수 있습니다`;$('next').textContent=i===9?'성적표 보기':'다음 문제';$('next').focus()};
+$('hintBtn').onclick=()=>{if(locked)return;st.h=1;save();$('hint').textContent='힌트: '+Q[st.A.length].h;$('hint').hidden=false;$('hintBtn').hidden=true};
 $('next').onclick=()=>ask(true);
-function result(focus){clearInterval(tick);show('result');const A=st.A,{iq,sd}=estimate(A),p=top(iq),sc=A.map((x,i)=>score(Q[i],x.c===Q[i].a,x.s)),sum=sc.reduce((a,b)=>a+b),ok=A.filter((x,i)=>x.c===Q[i].a).length,st4=A.reduce((a,x,i)=>a+(x.c===Q[i].a?4-tier(x.s):0),0),tot=A.reduce((a,x)=>a+x.s,0);
+function result(focus){clearInterval(tick);show('result');const A=st.A,{iq,sd}=estimate(A),p=top(iq),sc=A.map((x,i)=>score(Q[i],x)),sum=sc.reduce((a,b)=>a+b),ok=A.filter((x,i)=>x.c===Q[i].c).length,st4=A.reduce((a,x,i)=>a+star(Q[i],x),0),tot=A.reduce((a,x)=>a+x.s,0);
   $('iq').textContent=iq;$('range').textContent=`오차를 고려한 범위 ${iq-sd}~${iq+sd}`;$('say').textContent=`당신은 우리나라에서 상위 ${pct(p)}%입니다!`;
   const px=q=>20+(q-55)/90*520,py=q=>200-165*Math.exp(-(((q-100)/15)**2)/2),pts=(a,b)=>{let s='';for(let q=a;q<=b;q++)s+=` ${px(q)},${py(q).toFixed(1)}`;return s};
-  $('curve').innerHTML=`<polygon points="${px(55)},200${pts(55,145)} ${px(145)},200" fill="#ffd3db"/><polygon points="${px(iq)},200${pts(iq,145)} ${px(145)},200" fill="#a81840"/><path d="M20 200H540" stroke="${I}" stroke-width="2"/>${[70,85,100,115,130].map(q=>`<text x="${px(q)}" y="224" text-anchor="middle" font-size="16">${q}</text>`).join('')}<path d="M${px(iq)} 200V${py(iq)-12}" stroke="${I}" stroke-width="3"/><text x="${px(iq)}" y="${py(iq)-18}" text-anchor="middle" font-size="18" font-weight="700">나</text>`;
-  $('facts').innerHTML=[['총점',`${sum.toLocaleString()} / ${Q.reduce((a,q)=>a+q.p,0).toLocaleString()}점`],['별',`${st4} / 40개`],['정답',`${ok} / 10`],['고민한 시간',fmt(tot)]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
-  $('marks').innerHTML=A.map((x,i)=>{const q=Q[i],y=x.c===q.a;return `<details><summary><b>${i+1}번</b><span>${q.k} <span class="ox">${y?'정답':'오답'}</span></span><span class="star">${stars(y?4-tier(x.s):0)}</span><span>${fmt(x.s)} · ${tier(x.s)+1}티어</span><span>${sc[i]}/${q.p}</span></summary><p>정답 ${q.a+1}번. ${q.e}</p></details>`}).join('');
-  $('copy').textContent='결과 복사';$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(`브레인 배틀 IQ 10\n예측 IQ ${iq}, 상위 ${pct(p)}%\n총점 ${sum}점, 별 ${st4}/40개`);$('copy').textContent='복사했습니다'}catch{$('copy').textContent='복사할 수 없습니다'}};
+  $('curve').innerHTML=`<polygon points="${px(55)},200${pts(55,145)} ${px(145)},200" fill="#ffd3db"/><polygon points="${px(iq)},200${pts(iq,145)} ${px(145)},200" fill="#a81840"/><path d="M20 200H540" stroke="${I}" stroke-width="2"/>${[70,85,100,115,130].map(q=>`<text x="${px(q)}" y="224" text-anchor="middle" font-size="20">${q}</text>`).join('')}<path d="M${px(iq)} 200V${py(iq)-12}" stroke="${I}" stroke-width="3"/><text x="${px(iq)}" y="${py(iq)-18}" text-anchor="middle" font-size="24" font-weight="700">나</text>`;
+  let best=iq;try{best=Math.max(iq,+localStorage.getItem(BK)||0);localStorage.setItem(BK,best)}catch{}
+  $('facts').innerHTML=[['총점',`${sum.toLocaleString()} / ${Q.reduce((a,q)=>a+q.p,0).toLocaleString()}점`],['별',`${st4} / 40개`],['정답',`${ok} / 10`],['고민한 시간',fmt(tot)],['최고 기록','IQ '+best]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+  $('marks').innerHTML=A.map((x,i)=>{const q=Q[i],y=x.c===q.c;return `<details><summary><b>${i+1}번</b><span>${q.title} <span class="ox">${y?'정답':'오답'}</span></span><span class="star">${stars(star(q,x))}</span><span>${fmt(x.s)} · ${tier(x.s)+1}티어${x.h?' · 힌트':''}</span><span>${sc[i]}/${q.p}</span></summary><p class="q">${q.q}</p><p>내 답: ${q.a[x.c]}<br>정답: <b>${q.a[q.c]}</b></p><p>${q.e}</p></details>`}).join('');
+  $('copy').textContent='내 결과 공유하기';$('copy').onclick=async()=>{const title='브레인 배틀 IQ 10',text=`브레인 배틀에서 예측 IQ ${iq}, 상위 ${pct(p)}%가 나왔어! (${sum}점, 별 ${st4}개) 너도 도전해 봐!`,url=location.href.split('#')[0];
+    if(navigator.share)try{return await navigator.share({title,text,url})}catch(e){if(e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(text+'\n'+url);$('copy').textContent='복사했습니다'}catch{$('copy').textContent='공유할 수 없습니다'}};
   if(focus){scrollTo(0,0);$('bye').focus({preventScroll:true})}}
-$('start').onclick=$('again').onclick=()=>{st={on:1,A:[],el:0,pick:-1};ask(true)};
+$('start').onclick=$('again').onclick=()=>{st={on:1,A:[],el:0,pick:-1,h:0};ask(true)};
+addEventListener('keydown',e=>{if(!$('exam').hidden&&!locked&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-4]$/.test(e.key))choose(e.key-1)});
 const B=['......#####.####....','....###.###.#####...','...####.##.###.####.','..##.####.####.#####','.###.###.####.##.###','.####...####.###.###','.#####.####.####..##','..###.####...######.','...######.####.###..','......####.######...','...........###......','...........##.......'];
 $('brain').innerHTML=B.map((r,y)=>[...r].map((c,x)=>`<rect x="${13+x*20}" y="${14+y*32}" width="14" height="25" rx="7" fill="${c==='#'?I:'#fff'}" stroke="${c==='#'?I:P}" stroke-width="1.3"/>`).join('')).join('');
 try{const s=JSON.parse(localStorage.getItem(K));if(s?.on&&Array.isArray(s.A))st=s}catch{}
