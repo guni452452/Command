@@ -395,7 +395,7 @@ bm(.9,1.36,1.06,CB,-.64,1.34,0),bm(.5,.46,1.1,0xbfe6ff,-.6,1.6,0),bm(1.08,.16,1.
 bm(.24,.3,1.02,D,1.2,.34,0),bm(.2,.16,.84,Y,1.36,.24,0));
 [-.72,-.1].forEach(x=>[-.52,.52].forEach(z=>g.add(wheel(.34,x,z))));[.42,.86].forEach(x=>[-.52,.52].forEach(z=>g.add(wheel(.24,x,z))));g.add(bm(1,.08,.06,0xc8d0e2,-.36,.42,.62),bm(1,.08,.06,0xc8d0e2,-.36,.42,-.62));return g}
 function mkTank(s0){const g=chassis(s0||0x3d8be0),W=mat('#35a8ff'),w=new THREE.Mesh(uB(),W);[-.95,.95].forEach(x=>[-.42,.42].forEach(z=>g.add(bm(.12,1.05,.12,0x2f5f9c,x,1.16,z))));g.add(bm(1.9,.1,.92,0x2f5f9c,0,.7,0),bm(2,.1,.1,0x7fb4ee,0,1.7,.44),bm(2,.1,.1,0x7fb4ee,0,1.7,-.44),bm(.1,.1,.9,0x7fb4ee,.98,1.7,0),bm(.1,.1,.9,0x7fb4ee,-.98,1.7,0));w.position.y=1;g.add(w);g.water=w;return g}
-function mkCraft(s0){const g=chassis(s0||0x4f8fe0);g.add(bm(2,.36,1,0x4f8fe0,0,.84,0),bm(.62,.12,.8,0x8a5730,-.62,1.06,0),bm(.62,.12,.8,0x8fa3c4,.62,1.06,0),bm(.5,.62,.8,0x35609c,0,1.3,0),bm(.62,.12,.9,0xf2b63c,0,1.66,0));const p=bm(.3,.36,.3,0xf2b63c,0,1.9,0);g.add(p);g.gear=p;return g}
+function mkCraft(s0){const g=chassis(s0||0x4f8fe0);g.add(bm(2,.36,1,0x4f8fe0,0,.84,0),bm(.62,.12,.8,0x8a5730,-.62,1.06,0),bm(.62,.12,.8,0x8fa3c4,.62,1.06,0),bm(.5,.62,.8,0x35609c,0,1.3,0),bm(.62,.12,.9,0xf2b63c,0,1.66,0));const p=bm(.3,.36,.3,0x4b5266,0,1.9,0);g.add(p);g.gear=p;return g}
 // 화물차: 지붕 없는 평평한 짐칸. 만든 선로가 위에 그대로 쌓임 (railsOn)
 function mkStore(s0,l=0){const g=chassis(s0||0xc98a4a),h=.5+l*.16;g.add(bm(2.1,.14,1.1,0x9a6636,0,.72,0));[-.75,-.25,.25,.75].forEach(x=>g.add(bm(.06,.03,1.1,0x6f4726,x,.8,0)));[-1,0,1].forEach(x=>[-.52,.52].forEach(z=>g.add(bm(.1,h,.1,0x5a3a28,x,.78+h/2,z),bm(.14,.07,.14,0xf2b63c,x,.8+h,z))));return g}
 const railsOn=n=>{const g=new THREE.Group();for(let i=0;i<n;i++){const y=.84+i*.13;g.add(bm(1.86,.055,.09,0xc8d0e2,0,y+.06,-.28),bm(1.86,.055,.09,0xc8d0e2,0,y+.06,.28));[-.66,-.22,.22,.66].forEach(x=>g.add(bm(.15,.07,.84,0x7a4f2e,x,y,0)))}return g};
@@ -418,6 +418,8 @@ const CT=[['제작차',0x4f8fe0,1,['선로 제작이 2배 빨라져요','선로 
 ['수집차',0x3f8f4f,3,['이 칸 주변 나무·철을 3초마다 모아요','더 넓게 1.5초마다 모아요','아주 넓게 1초마다 모아요','훨씬 넓게 0.75초마다 모아요'],'#6fff8c'],
 ['대포차',0x4a4d60,3,['이 칸 근처 나무·돌을 20초마다 캐요','이 칸 근처 나무·돌을 8초마다 캐요','이 칸 근처 나무·돌을 4초마다 캐요','이 칸 근처 나무·돌을 2초마다 캐요'],'#ff9a3a'],
 ['슬롯머신차',0xd4a017,5,['30초마다 나무나 돌(철)이 1~3개 나와요','20초마다 나무나 돌(철)이 1~3개 나와요','10초마다 나무나 돌(철)이 1~3개 나와요','5초마다 나무나 돌(철)이 1~3개 나와요'],'#ffe04a']];
+// 에너지: 티어 1단계마다 물이 더 빨리 줄어드는 비율(%). CT와 같은 순서. 처음부터 있는 기본 열차와 보조 물탱크는 0
+const EN=[4,3,0,5,4,2,4,6,4,3,5,3,4,6,6,6];
 const cT=c=>c%100,cL=c=>c>=900?0:(c/100|0)+1,PRC=(t,l)=>CT[t][2]*l,CN=c=>(cT(c)==2?'물탱크':CT[cT(c)][0])+' '+(cL(c)?'★'.repeat(cL(c)):'기본'),CMX=7,mxT=t=>t==3?4:3,hiC=(a,b)=>cL(a)>=cL(b)?a:b;
 // 버리면 그 열차에 쓴 볼트를 모두 더해 1개 뺀 만큼 돌려받음 (승급용 열차는 그 값에서 1개 뺌)
 const refund=h=>(h.u?PRC(cT(h.c),cL(h.c)):CT[cT(h.c)][2]*cL(h.c)*(cL(h.c)+1)/2)-1;
@@ -435,6 +437,8 @@ if(l==4){a([.12,.9,.5,D4,1.16,1.3,.5],[.12,.9,.5,D4,1.16,1.3,-.5],[.14,.3,.3,J,1
 if(l>2){a([2.3,.05,1.3,J,0,.33,0],[.16,.34,1.2,M,1.12,.72,0],[.16,.34,1.2,M,-1.12,.72,0],[.5,.08,.4,M,-.8,1.3,.72],[.5,.08,.4,M,-.8,1.3,-.72]);[-.66,.66].forEach(x=>[-.6,.6].forEach(z=>a([.22,.22,.05,GD,x,.34,z])));const j=new THREE.Group();[0,Math.PI/4].forEach(y=>{const b=bm(.26,.26,.26,J);b.rotation.set(Math.PI/4,y,Math.PI/4);j.add(b)});j.position.y=2.75;g.add(j);g.gem=j}return g}
 const carM=c=>mkCT(cT(c),cL(c));
 // 멈춘 열차는 모든 색을 회색으로
+// 유령 상태인 열차: 하얗고 투명하게 바꿈. 끄면 원래 색으로 돌아감
+const GHM={},ghoM=(g,on)=>{if(!!g.gho==!!on)return;g.gho=on;g.traverse(m=>{if(!m.isMesh||!m.material.color)return;if(on){const o=m.userData.om=m.material,k=(o.isMeshBasicMaterial?'*':'')+o.color.getHexString();m.userData.cs=m.castShadow;m.castShadow=false;if(!GHM[k]){const q=o.clone();q.color.lerp(new THREE.Color(0xffffff),.68);q.transparent=true;q.opacity=.5;GHM[k]=q}m.material=GHM[k]}else if(m.userData.om){m.material=m.userData.om;m.castShadow=m.userData.cs}})};
 const greyM=g=>g.traverse(m=>{if(m.isMesh){const c=m.material.color,v=Math.round((c.r*.3+c.g*.59+c.b*.11)*9)/9*.55+.2;m.material=mat('#'+new THREE.Color(v,v,v).getHexString())}});
 function mkCT(t,l=1){const c=CT[t][1];const S0=l==4?D4:l==3?GD:l==2?SV:0;if(t<2||l<1)return tierUp([mkCraft,mkStore,mkTank][t](S0,l),t,l);const g=chassis(S0||c),a=(...l)=>l.forEach(b=>g.add(bm(...b))),Y=0xf2b63c,D=0x2b2d3a,W=0xf0f4ff;
 if(t==12){const m=new THREE.Mesh(uB(),GC.gh||(GC.gh=new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:.45})));m.scale.set(1.8,1,.9);m.position.y=1.15;g.add(m);a([.14,.2,.06,D,-.25,1.3,.46],[.14,.2,.06,D,.25,1.3,.46]);return tierUp(g,t,l)}
@@ -488,6 +492,8 @@ if((K.Shift||K.dash)&&!q3.dc){q3.dt=.17;q3.dc=.75;sn(300,.12);q3.dh=1}
 let sp=PSP*(q3.sl||1);if(q3.dt>0){w={x:Math.sin(q3.ry),z:Math.cos(q3.ry)};sp*=DASH}
 const f=q3.dt>0?1:Math.min(1,dt*20);q3.vx+=(w.x*sp-q3.vx)*f;q3.vz+=(w.z*sp-q3.vz)*f;
 const mx=q3.vx*dt,mz=q3.vz*dt,n=Math.max(1,Math.ceil(Math.max(Math.abs(mx),Math.abs(mz))/.15));for(let i=0;i<n;i++)step(mx/n,mz/n);return Math.hypot(q3.vx,q3.vz)>.6}
+// 아이템 무게: 1개를 들 때 걷기가 느려지는 비율(%). 개수만큼 더해지고, 아무리 무거워도 35%까지만 느려짐
+const WGT={mush:1,wood:2.5,rail:3,iron:4,axe:4,pickaxe:6,bucket:4,water:16,car:30},load=h=>h?Math.min(.35,(h.k=='bucket'&&h.w?WGT.water:(WGT[h.k]||0)*(h.n||1))/100):0;
 // ---- 지형 그림: 도감 카드와 난이도 칸에 씀. tr가 있으면 그 색 기차가 함께 달림
 const SKY=[['#7fcfff','#dff6ff'],['#ff9d4a','#ffe6ac'],['#9cc4ec','#f2f8ff'],['#2a0b12','#e8562a'],['#080a26','#4a3f98'],['#5d3f7c','#e6a9cc'],['#6f999c','#ddf0ee'],['#04030c','#2c2060']];
 function pic(c,b,tr){const x=c.getContext('2d'),w=c.width,h=c.height,G=h*.68,hx=v=>'#'+v.toString(16).padStart(6,'0'),hv=n=>((Math.sin(n*127.1+b*31)*43758.5)%1+1)%1,B=BIO[b],g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,SKY[b][0]);g.addColorStop(1,SKY[b][1]);x.fillStyle=g;x.fillRect(0,0,w,h);
@@ -509,8 +515,8 @@ if(b==6){[[.3,.5],[.66,.44]].forEach(([a,y])=>{C(a,y,.07,'#f4ffff');R(a-.047,y,.
 if(tr!=null){const q=SKN[tr][2],c2=v=>typeof v=='string'?v.slice(1):hx(v),Y=.74;R(0,Y+.145,1,.02,'#7a4f2e');R(0,Y+.13,1,.015,'#c8d0e2');const k=(a,y,ww,hh,f)=>R(.5+a*.05,Y+y*.085,ww*.05,hh*.085,f);k(-.2,-.4,2.7,1.4,c2(q[0]));k(-1.7,-1.4,1.7,2.4,c2(q[4]));k(-1.35,-.9,1,.8,'#bfe6ff');k(-2,-1.8,2.3,.45,c2(q[2]));k(1.4,-1.5,.6,1.1,c2(q[2]));k(1.2,-1.7,1,.35,c2(q[3]));k(2.5,.3,.4,.8,c2(q[3]));[-5.6,-9.2].forEach((a,i)=>{k(a,-.5,3.1,1.5,c2(i?q[0]:q[3]));k(a+.3,-1.1,2.5,.7,c2(i?q[3]:q[4]))});[-8.6,-6.9,-5,-3.3,-1.1,.5,1.9].forEach(a=>C(.5+a*.05,Y+.115,.035,'#23242e'));[[1,-2.6,.035],[-.4,-3.3,.05],[-2.4,-3.8,.065]].forEach(([a,y,r0])=>C(.5+a*.05+.03,Y+y*.085,r0,'#ffffffcc'))}return c}
 const mkPic=(b,tr,w=345,h=225)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return pic(c,b,tr)};
 // ---- 도감 화면과 로비 열차 고르기
-// 순서: 초원 열차를 얻으면 초원이 맨 앞(왼쪽 화살표 없음)이고 기본 열차는 맨 뒤. 얻기 전에는 기본 열차가 맨 앞
-let skI=0,skD=1;const skL=()=>{const a=SKN.map((_,i)=>i);return skOn(1)?[...a.slice(1),0]:a},skNx=d=>skL()[skL().indexOf(skI)+d];function skMv(d){if(mode!='lobby'||!L3||skNx(d)==null)return;skI=skNx(d);skD=d;sn(520,.08);if(skOn(skI)&&(my.skin|0)!=skI){my.skin=skI;if(UD[me.uid])UD[me.uid].skin=skI;db.ref('users/'+me.uid+'/skin').set(skI).catch(()=>{})}}
+// 순서: 기본 열차가 첫 번째(오른쪽 화살표만), 그다음 초원부터 SKN 순서대로. 마지막은 왼쪽 화살표만. 양 끝은 이어지지 않음
+let skI=0,skD=1;const skNx=d=>SKN[skI+d]?skI+d:null;function skMv(d){if(mode!='lobby'||!L3||skNx(d)==null)return;skI=skNx(d);skD=d;sn(520,.08);if(skOn(skI)&&(my.skin|0)!=skI){my.skin=skI;if(UD[me.uid])UD[me.uid].skin=skI;db.ref('users/'+me.uid+'/skin').set(skI).catch(()=>{})}}
 $('ta0').onclick=()=>skMv(-1);$('ta1').onclick=()=>skMv(1);
 addEventListener('keydown',e=>{if(e.target.tagName!='INPUT'&&!e.repeat&&$('lobby').classList.contains('on')&&!document.querySelector('.md.on'))if(e.code=='KeyQ')skMv(-1);else if(e.code=='KeyE')skMv(1)});
 function dexShow(){const d=dexOf(),n=SKN.slice(1).filter((_,i)=>skOn(i+1)).length,g=$('dg');$('dh').textContent='지형 도감 '+BIO.filter((_,b)=>d['r'+b]).length+'/'+BIO.length+' · 열차 '+n+'/'+(SKN.length-1);g.innerHTML='';
@@ -535,13 +541,13 @@ const FX0=-.5,FX1=16.5,FZ0=-.5,FZ1=12.5,fw=FX1-FX0,fh=FZ1-FZ0;[[.38,0xa8713c],[.
 const post=(x,z)=>{[[0,.5,0,.24,1,.24,0x7f5229],[0,1.03,0,.32,.1,.32,0xd29a5e]].forEach(b=>gb.add1(b,x,z))};for(let i=0;i<=10;i++)[FZ0,FZ1].forEach(z=>post(FX0+fw*i/10,z));for(let i=1;i<8;i++)[FX0,FX1].forEach(x=>post(x,FZ0+fh*i/8));sc.add(gb);
 const hop=(x,z)=>{const ox=Math.max(FX0-x,0,x-FX1),oz=Math.max(FZ0-z,0,z-FZ1),d=ox||oz?Math.hypot(ox,oz):Math.min(x-FX0,FX1-x,z-FZ0,FZ1-z);return d<.8?1.05*(1-d*d/.64):0};
 // 로비 나무: 가까이 가면 도끼로 3번 쳐서 윗부분이 쓰러지고, 밑동은 남아 있다가 10초 뒤 다시 자람. 벤 시각을 방에 적어 친구에게도 똑같이 보임
-const LT=TP.map(([x,z],i)=>{const h=1+i%3*.15,lo=new THREE.Group(),up=new THREE.Group(),c=1.2*h;lo.add(bm(.3,.9,.3,0x7a4f2e,0,.45,0),bm(1.1,.4,1.1,0x2b8a4b,0,c-.2,0),bm(.42,.06,.42,0xe3b97c,0,c+.02,0),bm(.2,.07,.2,0xc4935a,0,c+.03,0));up.add(bm(1.1,.4,1.1,0x2b8a4b,0,.2,0),bm(.8,.6,.8,0x37a05a,0,.6*h,0));up.position.y=c;const g=new THREE.Group();g.add(lo,up);g.position.set(x,0,z);sc.add(g);return{i,x,z,c,g,up,lc:0,was:0,f:9,hp:0,ht:0}});
+const LT=TP.map(([x,z],i)=>{const h=1+i%3*.15,lo=new THREE.Group(),up=new THREE.Group(),c=.42;lo.add(bm(.34,.42,.34,0x7a4f2e,0,.21,0),bm(.46,.1,.46,0x6b4426,0,.05,0),bm(.34,.05,.34,0xe3b97c,0,.43,0),bm(.16,.06,.16,0xc4935a,0,.435,0));up.add(bm(.3,.48,.3,0x7a4f2e,0,.24,0),bm(1.1,.8*h,1.1,0x2b8a4b,0,.38+.4*h,0),bm(.8,.6,.8,0x37a05a,0,.38+1.05*h,0));up.position.y=c;const g=new THREE.Group();g.add(lo,up);g.position.set(x,0,z);sc.add(g);return{i,x,z,c,g,up,lc:0,was:0,f:9,hp:0,ht:0}});
 const cutT=o=>{const a=(Date.now()+off-Math.max((RM.lt&&RM.lt[o.i])||0,o.lc))/1000;return a<10&&a>-5},treeAt=(x,z)=>{let b=null,d=1.5;LT.forEach(o=>{if(o.cut)return;const e=Math.hypot(o.x-x,o.z-z);if(e<d){d=e;b=o}});return b};
 const fl3=[],chip=(x,y,z,c,n,v=3)=>{for(let i=0;i<n&&fl3.length<60;i++){const m=bm(.2,.2,.2,c,x,y,z);m.castShadow=false;sc.add(m);fl3.push({m,t:0,l:.4+Math.random()*.3,s:.5+Math.random()*.6,x:(Math.random()-.5)*v,y:v*(.5+Math.random()*.6),z:(Math.random()-.5)*v})}};
 const walkable=(x,z)=>{for(const a of[-.3,.3])for(const b of[-.3,.3])if(!land.has(lk2(Math.floor(x+a),Math.floor(z+b))))return false;if(x>2.9&&x<14.3&&z>-3.25&&z<-1.55)return false;if(abx.some(b=>b.g.visible&&Math.abs(x-b.x)<.88&&Math.abs(z+2.4)<.88))return false;return!LT.some(o=>Math.hypot(o.x-x,o.z-z)<.72)};
 function trees3(dt){for(let i=fl3.length-1;i>=0;i--){const f=fl3[i];f.t+=dt;if(f.t>f.l){sc.remove(f.m);fl3.splice(i,1);continue}f.y-=11*dt;f.m.position.x+=f.x*dt;f.m.position.y=Math.max(.08,f.m.position.y+f.y*dt);f.m.position.z+=f.z*dt;f.m.scale.setScalar(f.s*(1-f.t/f.l))}
-LT.forEach(o=>{o.cut=cutT(o);if(o.cut&&!o.was){o.f=0;o.hp=0;chip(o.x,o.c,o.z,0x37a05a,9,4);chip(o.x,o.c,o.z,0xe3b97c,5,3)}if(!o.cut&&o.was){o.f=0;sn(740,.08)}o.was=o.cut;o.f+=dt;const u=o.up,f=o.f;
-if(o.cut){const k=Math.min(1,f/.7);u.visible=f<1.25;u.rotation.z=-k*k*1.65;u.position.set(k*k*.95,o.c-k*k*(o.c-.45),0);u.scale.setScalar(f>.95?Math.max(.01,1-(f-.95)/.3):1)}
+LT.forEach(o=>{o.cut=cutT(o);if(o.cut&&!o.was){o.f=0;o.hp=0;chip(o.x,o.c+.9,o.z,0x37a05a,9,4);chip(o.x,o.c,o.z,0xe3b97c,5,3)}if(!o.cut&&o.was){o.f=0;sn(740,.08)}o.was=o.cut;o.f+=dt;const u=o.up,f=o.f;
+if(o.cut){const k=Math.min(1,f/.7);u.visible=f<1.25;u.rotation.z=-k*k*1.65;u.position.set(k*k*.3,o.c+k*k*.15,0);u.scale.setScalar(f>.95?Math.max(.01,1-(f-.95)/.3):1)}
 else{u.visible=true;u.position.set(0,o.c,0);u.rotation.z=o.ht>0?Math.sin(t*50)*.06*o.ht:0;const k=Math.min(1,f/.6);u.scale.setScalar(k<1?Math.max(.01,1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2)):1)}o.ht=Math.max(0,o.ht-dt*4)});
 // 내 도끼질
 const o=treeAt(q3.x,q3.z);if(o!=myT){myT=o;myH=0;if(o)o.hp=0}if(o&&(myH+=dt)>.4){myH-=.4;o.ht=1;chip(o.x+(q3.x-o.x)*.4,o.c,o.z+(q3.z-o.z)*.4,0xe3b97c,4);sn(170,.06);if(++o.hp>=3){o.lc=Date.now()+off;o.cut=true;cAdd({lt:1});sn(110,.25);if(rref)rref.child('lt/'+o.i).set(TS).catch(()=>{})}}}
@@ -550,7 +556,7 @@ for(let x=-1;x<17;x+=.5)sc.add(bm(.18,.08,1,0x7a4f2e,x,.05,-2.4));sc.add(bm(19,.
 // 로비 열차: 화살표로 바꿔 봄. 아직 못 연 열차는 검은 그림자로 보임
 const tg3=new THREE.Group(),tnm=lab('',5.2);sc.add(tg3,tnm);tnm.position.set(8.2,.1,-.95);let tk3='',tox=0,tpi=0;
 const train=()=>{const on=skOn(skI),ky=skI+','+on+','+skSeen(skI);if(ky==tk3)return;if(tk3&&tpi!=skI)tox=skD*5;tpi=skI;tk3=ky;tg3.clear();(skI?[mkEng(skI),0,1,2].map(m=>m.add?m:mkWag(skI,m)):[mkEng(),mkTank(),mkCraft(),mkStore()]).forEach((m,i)=>{m.position.set(12.4-i*2.6,0,-2.4);if(m.water)m.water.scale.set(1.76,.8,.8),m.water.position.y=1.12;if(!on)m.traverse(q=>{if(q.isMesh)q.material=mat(0x2a2740)});tg3.add(m)});
-const s=SKN[skI],b=s[1][1];tnm.set(on?s[0]+' ('+(skL().indexOf(skI)+1)+'/'+SKN.length+')':skSeen(skI)?'잠김 · '+(s[1][0]=='a'?(b==1?'모험':'버전 2')+'을 깨면 열려요'.replace('을',b==1?'을':'를'):BIO[b].n+' 지역을 끝까지 지나면 열려요'):'잠김 · ???')};
+const s=SKN[skI],b=s[1][1];tnm.set(on?s[0]+' ('+(skI+1)+'/'+SKN.length+')':skSeen(skI)?'잠김 · '+(s[1][0]=='a'?(b==1?'모험':'버전 2')+'을 깨면 열려요'.replace('을',b==1?'을':'를'):BIO[b].n+' 지역을 끝까지 지나면 열려요'):'잠김 · ???')};
 const pv=new THREE.Vector3(),// 열차 바꾸는 회색 상자: 가까이서 Space, 또는 화면에서 누르기
 abx=[[-1,1.7],[1,15.5]].map(([d,x])=>{const g=new THREE.Group(),f=bm(1.2,.14,1.2,0xb4b8c4,0,.93,0),l=flat(1,1,d<0?'◀':'▶',null,'#ffffff');l.position.y=1.02;g.add(bm(1.1,.9,1.1,0x7b7f8c,0,.45,0),f,bm(1.24,.12,1.24,0x565a66,0,.06,0),l);g.position.set(x,0,-2.4);sc.add(g);return{g,f,d,x}}),nrB=()=>abx.find(b=>b.g.visible&&Math.hypot(q3.x-b.x,q3.z+2.4)<2.2),
 arw=(id,b)=>{const e=$(id);b.g.visible=skNx(b.d)!=null;const nr=b==nrB();b.f.material=mat(nr?0xffe07a:0xb4b8c4);b.g.scale.setScalar(nr?1+Math.sin(t*6)*.03:1);pv.set(b.x,.9,-2.4).project(CM);e.style.display=b.g.visible?'block':'none';e.style.left=(pv.x*.5+.5)*innerWidth+'px';e.style.top=(-pv.y*.5+.5)*innerHeight+'px'};
@@ -676,7 +682,12 @@ S.n=Math.max(S.n,300);tools(svd.leg)}
 // ---- 열차. 맨 앞은 기관차(0번 칸), 그 뒤는 S.cs 순서대로. NB는 S.cs가 시작되는 칸
 const CARL=2.6,NB=1,slotOf=t=>{const i=S.cs.findIndex(c=>cT(c)==t);return i<0?-99:NB+i},nearT=(t,p)=>{const j=slotOf(t);return j>0&&nearCar(j,p)};
 const skG=skGo(),eng=mkEng(skG);sc.add(eng);let rk=-1,rs=null,rsK='',ik='',is2=null;
-const fire=new THREE.Group();fire.add(bm(.4,.5,.4,0xff7a2a),bm(.24,.7,.24,0xffd23f,.2,.1,.1),bm(.3,.45,.3,0xff4a2a,-.2,0,-.1));fire.visible=false;fire.position.y=1.9;
+// 물이 없어 불이 나면 기관차 앞머리와 굴뚝에서 불꽃과 검은 연기가 나옴. [앞뒤, 높이, 옆, 크기]
+const fire=new THREE.Group(),flm=[[1.25,1,0,1],[1.1,1.3,.36,.8],[1.1,1.3,-.36,.8],[.74,2.15,0,1.15],[.35,1.5,.3,.65],[1.3,.6,.25,.6]].map(([x,y,z,k])=>{const f=new THREE.Group();f.add(bm(.46,.6,.46,'*#ff4a1a',0,.25,0),bm(.3,.8,.3,'*#ff9a2a',.04,.35,.06),bm(.16,.5,.16,'*#ffe98a',.02,.3,.16));f.children.forEach(m=>m.castShadow=false);f.position.set(x,y,z);f.k=k;fire.add(f);return f}),
+smo=Array.from({length:16},(_,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5),new THREE.MeshLambertMaterial({color:i%3?0x2e2b33:0x55515c,transparent:true,opacity:.8}));m.t=i/16;m.p=0;m.visible=false;sc.add(m);return m});fire.visible=false;sc.add(fire);
+function fireFx(dt,now){const on=!!S.fire;fire.visible=on&&!S.over;if(on){fire.position.copy(eng.position);fire.rotation.y=eng.rotation.y;flm.forEach((f,i)=>{f.scale.set(f.k*(1+Math.sin(now*19+i*2)*.16),f.k*(.8+Math.abs(Math.sin(now*13+i*1.7))*.6),f.k*(1+Math.cos(now*17+i)*.16));f.rotation.y=Math.sin(now*5+i)*.5;f.rotation.z=.25});if(!S.over&&Math.random()<dt*9){const c=Math.cos(eng.rotation.y),q=Math.sin(eng.rotation.y);burst(eng.position.x+c*1.2,1.5,eng.position.z-q*1.2,Math.random()<.5?'*#ffb52e':'*#ff5a1a',1,3)}}
+// 연기: 굴뚝과 앞머리에서 번갈아 나와 커지면서 뒤로 흩어짐
+smo.forEach((m,i)=>{m.t+=dt/1.9;if(m.t>=1){m.t%=1;m.p=on;if(on){const o=i&1?.74:1.15,c=Math.cos(eng.rotation.y),q=Math.sin(eng.rotation.y);m.x=eng.position.x+c*o;m.z=eng.position.z-q*o;m.y=i&1?2.3:1.6;m.r=Math.random()*3}}m.visible=!!m.p;if(m.p){const k=m.t;m.position.set(m.x-k*1.9+Math.sin(k*5+m.r)*.2,m.y+k*2.9,m.z+Math.cos(k*4+m.r)*.2);m.scale.setScalar(.55+k*1.7);m.rotation.set(k*2+m.r,k*1.5,m.r);m.material.opacity=.8*Math.min(1,(1-k)*1.8)}})}
 const wl=lab('물이 부족해요!',4.2),cd=lab('10',2.4,1),cl2=lab('',4);[wl,cd,cl2].forEach(l=>{l.visible=false;sc.add(l)});
 const sm=Array.from({length:5},()=>{const m=bm(.4,.4,.4,SKN[skG][3]);m.castShadow=false;sc.add(m);return m});
 const mkm=[0,1,2].map(()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.92,.06,.92),new THREE.MeshBasicMaterial({color:0xffe14a,transparent:true,opacity:.4}));m.visible=false;sc.add(m);return m});
@@ -746,7 +757,7 @@ if(h.u){const i=S.cs.findIndex(c=>cT(c)==t);if(i>=0&&cL(S.cs[i])>=l)return{t:'',
 return nearCar(NB+i,p)?{t:nm+' '+l+'티어로 승급하기!',f(){S.cs[i]=h.c;ct3(u,'ug');delete S.H[u];S.up=(S.up||0)+1;S.ut=t;tp(nm+' '+l+'티어 승급! '+CT[t][3][l-1])}}:{t:'',no:'반짝이는 '+nm+' 옆에서 Space를 누르면 승급해요'}}
 const q=slotAt(p);return q.d<1.6?{t:h.i===q.i?'제자리에 다시 놓기 (취소)':(q.i+1)+'번째 칸에 달기',f(){S.cs.splice(q.i,0,h.c);delete S.H[u];clearTrain();tu(nm+'을(를) '+(q.i+1)+'번째 칸에 달았어요')}}:{t:'',no:'투명하게 보이는 자리로 가서 Space를 눌러요'}}
 if(S.ph){const pd=onPad('car',1.05);if(pd){const c=(S.shop||[])[pd.n];if(c==null)return null;if(c<0)return h?null:{t:'',no:'이미 산 자리예요. 새로고침하거나 다음 휴게소에서 사요'};const l=ownLv(c)+1,ug=l>1||c<3,pr=PRC(c,l),q=CT[c],sp=h&&(slot(h.k,p.x,p.z-2)||slot(h.k,p.x,p.z)),hc=Object.values(S.H).filter(x=>x.k=='car'&&!x.u&&cT(x.c)>2).length+S.cs.filter(x=>cT(x)>2).length;if(l>mxT(c))return{t:'',no:q[0]+'는 이미 최고 티어예요'};
-return{t:q[0]+' '+l+'티어 '+(ug?'승급':'사기')+' (볼트 '+pr+') · '+q[3][l-1],no:!ug&&hc>=CMX?'산 열차는 최대 '+CMX+'칸까지 붙일 수 있어요':S.coin<pr?'볼트가 부족해요 ('+pr+'개 필요)':h&&!sp?'손에 든 것을 먼저 내려놓아요':'',f(){if(h)put(sp,h.k,h.n||1,h.w);S.coin-=pr;if(!ug)ct3(u,'by');S.shop[pd.n]=-1;S.H[u]={k:'car',c:c+(l-1)*100,sh:pd.n};if(ug)S.H[u].u=1;tu(ug?'기존 '+(c==2?'물탱크':q[0])+' 옆에서 Space를 누르면 승급해요. 여기서 다시 누르면 취소돼요':'기차에 달고 싶은 자리로 가져가세요. 여기서 다시 누르면 취소돼요')}}}
+return{t:q[0]+' '+l+'티어 '+(ug?'승급':'사기')+' (볼트 '+pr+') · '+q[3][l-1]+(EN[c]?' · 에너지 +'+EN[c]*l+'%':''),no:!ug&&hc>=CMX?'산 열차는 최대 '+CMX+'칸까지 붙일 수 있어요':S.coin<pr?'볼트가 부족해요 ('+pr+'개 필요)':h&&!sp?'손에 든 것을 먼저 내려놓아요':'',f(){if(h)put(sp,h.k,h.n||1,h.w);S.coin-=pr;if(!ug)ct3(u,'by');S.shop[pd.n]=-1;S.H[u]={k:'car',c:c+(l-1)*100,sh:pd.n};if(ug)S.H[u].u=1;tu(ug?'기존 '+(c==2?'물탱크':q[0])+' 옆에서 Space를 누르면 승급해요. 여기서 다시 누르면 취소돼요':'기차에 달고 싶은 자리로 가져가세요. 여기서 다시 누르면 취소돼요')}}}
 if(onPad('re',1))return{t:'상점 새로고침 (볼트 1개)',no:S.rf?'새로고침은 휴게소마다 한 번만 할 수 있어요':S.coin<1?'볼트가 부족해요 (1개 필요)':'',f(){S.coin--;S.rf=1;S.shop=roll();for(const v in S.H)delete S.H[v].sh;tu('새로운 열차가 들어왔어요!')}};
 if(!h){let j=-1,d=1.1;for(let i=NB;i<NB+S.cs.length;i++){const e=carD(at(S.ex-CARL*i),p);if(e<d){d=e;j=i}}const near=S.it.some(o=>o.k!='bolt'&&dist(p,o.x,o.z)<.9);
 if(j>=NB&&!near){const i=j-NB,c=S.cs[i];return{t:CN(c)+' 들기 ('+(cT(c)<3?'옮기기':'옮기기·버리기')+')',car:j,f(){S.cs.splice(i,1);S.H[u]={k:'car',c,i}}}}}}
@@ -778,6 +789,10 @@ let gunT=null;const sees=(a,b)=>{const d=Math.hypot(b.x-a.x,b.z-a.z),n=Math.ceil
 const clearAt=c=>{const o=blk[c];if(o)(o.k=='water'||o.k=='lava'?S.br:S.rm)[c]=1};
 // 사람마다 한 일을 세어 S.ct에 적음. 각자 자기 화면에서 늘어난 만큼 계정에 더함
 const ct3=(u,k,n=1)=>{const a=S.ct||(S.ct={}),b=a[u]||(a[u]={});b[k]=(b[k]||0)+n};
+// 달린 열차가 쓰는 에너지의 합(%). 멈춘 열차는 안 쓰고, 과급된 열차는 오른 티어만큼 씀
+const enS=()=>S.cs.reduce((a,c,i)=>a+(off3(i)?0:EN[cT(c)]*cL(eff(i))),0);
+// 선로 1개를 만드는 시간(초). 제작차 티어마다 2, 3, 4, 5배 빨라짐
+const crT=()=>2.5/(1+cnt(0));
 const mine=(o,u)=>{if(u)ct3(u,o.k=='tree'?'tr':o.k=='mush'?'mu':'or');S.rm[o.i]=1;delete S.hp[o.i];const kk=o.k=='tree'?'wood':o.k=='mush'?'mush':'iron',sp=slot(kk,o.x,o.z);if(sp)put(sp,kk,1);S.v++};
 // ---- 심연의 괴물: 죽일 수도 없앨 수도 없음. 소리(걷기, 대시, 캐기)를 듣고 따라오고, 물을 밟으면 아무리 멀어도 들킴. 빛차의 빛에서는 도망감
 const LR=[0,5,7.5,10,13],lampAt=()=>{const l=cnt(8);return l?{l,...at(carPos(8))}:null},safe={},ns={};let bt3={al:0,fl:0,u:null,w:0},lvT=0;
@@ -827,7 +842,7 @@ if(!fast&&S.ex+1.1>S.pa.length+.2){S.over=1;S.msg='열차가 선로 끝에서 �
 else if(fast&&S.ex>=si-1.4){S.ex=si-1.4;S.coin+=1+cnt(10);S.ov=0;S.heat=0;S.fire=0;if(S.leg>=LEGS){S.over=1;S.win=1;rref.child('save').remove();S.msg='모든 맵 클리어 타이틀을 얻었어요! 총 '+(S.T|0)+'초'}else{S.ph=1;S.pt=0;clearTrain();tools(S.leg);tp('휴게소 '+S.leg+' 도착! 열차를 사거나 옮기고 승급해 보세요')}}}
 // 선로 위에 둔 물건은 기관차가 지나갈 때 옆으로 치워 줌 (열차 밑에 깔려 못 줍는 일을 막음)
 const ea=at(S.ex);S.it.forEach(o=>{if(carD(ea,o)>.3)return;for(const d of[2,-2,3,-3]){const sp=slot(o.k,ea.x-ea.dz*d,ea.z+ea.dx*d);if(sp&&carD(ea,sp)>.5&&!S.it.some(q=>q.x==sp.x&&q.z==sp.z)){o.x=sp.x;o.z=sp.z;S.v++;return}}});
-if(!S.over&&!S.ph){if(!rest){S.heat+=dt*(S.fire?1.3:.7*Math.pow(.7,cnt(2))*dm(1)*(bAt(at(S.ex).x)==1?1.25:1)*(S.lv?1.5:1));if(S.heat>75)S.fire=1;if(S.heat>=100){S.heat=100;S.over=1;S.msg='물이 떨어져 엔진이 폭발했어요!'}
+if(!S.over&&!S.ph){if(!rest){S.heat+=dt*(S.fire?1.3:.7*Math.pow(.7,cnt(2))*dm(1)*(1+enS()/100+(bAt(at(S.ex).x)==1?.25:0)+(S.lv?.5:0)));if(S.heat>75)S.fire=1;if(S.heat>=100){S.heat=100;S.over=1;S.msg='물이 떨어져 엔진이 폭발했어요!'}
 const T4=(t,n=1)=>{tmr[t]=(tmr[t]||0)+dt*n;return tmr[t]};
 if(cnt(4)&&T4('a')>20){tmr.a=0;S.ci+=cnt(4)}
 // 변환차: 제작차에서 많은 쪽 1개를 적은 쪽으로. 2개 이상 차이 날 때만 하고, 아니면 차이가 날 때까지 기다림
@@ -841,7 +856,7 @@ if(gunT&&(gunT.t-=dt)<=0){const b=blk[gunT.i];gunT=null;if(b&&!S.rm[b.i])mine(b)
 // 슬롯머신차: 나무나 철 중 하나가 1~3개 나와 제작차으로 들어감
 if(!S.over&&!S.ph&&cnt(15)&&(tmr.g=(tmr.g||0)+dt)>[0,30,20,10,5][cnt(15)]){tmr.g=0;const w=Math.random()<.5,c=1+(Math.random()*3|0);w?S.cw+=c:S.ci+=c;S.sl={n:((S.sl&&S.sl.n)||0)+1,w:w?1:0,c}}
 // 버섯은 하나로 선로 하나가 됨. 화물차가 가득 차면(기본 8개, 화물차 1티어마다 +4) 제작을 멈춤
-if(!S.busy&&S.rl<rC8()&&(S.cm>0||(S.cw>0&&S.ci>0))){if(S.cm>0)S.cm--;else{S.cw--;S.ci--}S.busy=1.5/(1+cnt(0))}else if(S.busy>0){S.busy-=dt;if(S.busy<=0){if(S.rl<rC8()){S.busy=0;S.rl++}else S.busy=.01}}}}}
+if(!S.busy&&S.rl<rC8()&&(S.cm>0||(S.cw>0&&S.ci>0))){if(S.cm>0)S.cm--;else{S.cw--;S.ci--}S.busy=crT()}else if(S.busy>0){S.busy-=dt;if(S.busy<=0){if(S.rl<rC8()){S.busy=0;S.rl++}else S.busy=.01}}}}}
 if(mode=='game'&&(bc+=dt)>.1){bc=0;sync()}}
 // 바뀐 항목만 보내서 인터넷 사용량과 끊김을 줄임
 function sync(){const n={},u={};let c=0;for(const k in S){if(S[k]===undefined)continue;n[k]=JSON.stringify(S[k]);if(!sent||sent[k]!==n[k]){u[k]=S[k];c=1}}if(!sent)rref.child('g3').set(S);else if(c)rref.child('g3').update(u);sent=n}
@@ -880,6 +895,18 @@ const k=(A.t-.3)/.45,rc=A.t<.3?0:Math.max(0,1-(A.t-.3)/.45);q.rotation.z=(A.t<.3
 if(k>0&&k<.28){muz.visible=true;muz.position.set(mx,1.85,mz);muz.scale.setScalar(.6+k*3);muz.rotation.set(k*9,w,k*5)}
 if(k>0&&k<1){ball.visible=true;ball.position.set(mx+(A.x-mx)*k,1.85+(.6-1.85)*k+Math.sin(k*Math.PI)*1.3,mz+(A.z-mz)*k);ball.rotation.set(k*8,k*11,0);burst(ball.position.x,ball.position.y,ball.position.z,0xc8ccd6,1,.5)}
 if(o<.75&&A.t>=.75){burst(A.x,.8,A.z,'*#ff7a1c',8,5);burst(A.x,.8,A.z,0x4a4d60,8,4);if(dist(q3,A.x,A.z)<14)sn(140,.18)}if(A.t>1)cnA=null}
+// 제작차: 나무와 철이 가운데로 빨려 들어가고, 망치가 내려쳐 빨갛게 달군 선로가 길어지고, 다 되면 화물차로 날아감
+const crG=new THREE.Group(),crA=im3({k:'wood',n:1}),crB=im3({k:'iron',n:1}),crC=im3({k:'mush',n:1}),crH=new THREE.Group(),crR=im3({k:'rail',n:1});crH.add(bm(.84,.07,.1,'*#ff8a2a',0,.06,-.2),bm(.84,.07,.1,'*#ff8a2a',0,.06,.2),bm(.14,.06,.62,'*#ffc45a',-.25,.02,0),bm(.14,.06,.62,'*#ffc45a',.25,.02,0));crH.position.y=1.76;crG.add(crA,crB,crC,crH);crR.visible=false;sc.add(crR);let crP=0,crM=0,crL=0,crN=0;
+function craftFx(dt,bC){const d=crT(),on=!!bC&&S.busy>0&&!S.over,full=S.rl>=rC8();crR.visible=false;if(!bC){if(crG.parent)crG.parent.remove(crG);crP=0;return}if(crG.parent!=bC)bC.add(crG);crG.visible=on;const g=bC.gear;
+if(!on){crP=0;crL=S.cm||0;g.position.y+=(1.9-g.position.y)*Math.min(1,dt*10);g.scale.set(1,1,1);return}
+// 친구 화면에서는 값이 띄엄띄엄 오므로 그 사이를 부드럽게 이음
+const q=cl3(1-S.busy/d,0,1);if(!crP||q<crP-.3){crM=crL>(S.cm||0);crN=0;crP=q}else crP=cl3(crP+dt/d+(q-crP-dt/d)*.25,0.001,1);crL=S.cm||0;const k=crP,a=Math.min(1,k/.24),e=a*a;
+[[crA,-1],[crB,1]].forEach(([m,s])=>{m.visible=!crM&&a<1;m.position.set(s*.72*(1-e),1.35+Math.sin(a*Math.PI)*.75+.45*e,0);m.scale.setScalar(.8-.4*e);m.rotation.z=-s*a*3});crC.visible=!!crM&&a<1;crC.position.set(0,2.9-1.1*e,0);crC.scale.setScalar(.9-.4*e);
+// 망치질: 빠른 티어일수록 횟수가 줄어듦
+const n=Math.max(2,Math.round(d*.55/.3)),w=cl3((k-.24)/.54,0,1),h=w*n,f=h%1,i=Math.floor(h),hit=w>0&&w<1;g.position.y=hit?2.02+.5*(f<.65?Math.sin(f/.65*Math.PI/2):1-Math.pow((f-.65)/.35,2)):2.35-(w>=1?0:.45*(1-a));g.scale.set(1.5,1,1.5);
+if(hit&&i>crN){crN=i;const c=bC.position;burst(c.x,1.95,c.z,'*#ffd76a',5,3);if(dist(q3,c.x,c.z)<6)sn(330+i*40,.04)}
+crH.visible=w>0&&k<.8;crH.scale.set(.25+.75*w,1,.7+.3*w);
+if(k>=.8){const c=bC.position,b=at(vx-CARL*Math.max(1,slotOf(1))),u=full?0:(k-.8)/.2;crR.visible=true;crR.position.set(c.x+(b.x-c.x)*u,1.72+Math.sin(u*Math.PI)*1.1-.3*u,c.z+(b.z-c.z)*u);crR.rotation.set(0,bC.rotation.y,-u*Math.PI*2);if(Math.random()<dt*10)burst(c.x,2,c.z,0xe8ecf4,1,.8)}}
 const ovF=(()=>{const g=new THREE.Group();g.fl=[-.5,.5].map(x=>{const f=new THREE.Group();f.add(bm(.42,.7,.42,'*#ff5a1a',0,.35,0),bm(.28,.9,.28,'*#ffb52e',.04,.45,.04),bm(.14,.6,.14,'*#fff3b0',0,.4,.1));f.children.forEach(m=>m.castShadow=false);f.position.set(x,2.1,0);g.add(f);return f});g.visible=false;sc.add(g);return g})();
 const upT=GC.upT||(GC.upT=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.lineJoin='round';x.lineWidth=9;x.strokeStyle='#5a3200';x.fillStyle='#ffe02a';[40,0].forEach(y=>{x.beginPath();[[48,8],[86,40],[86,52],[48,26],[10,52],[10,40]].forEach(q=>x.lineTo(q[0],q[1]+y));x.closePath();x.stroke();x.fill()});return new THREE.CanvasTexture(c)})()),upA=Array.from({length:16},()=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:upT,transparent:true,depthTest:false}));m.renderOrder=8;m.scale.set(1.15,1.15,1);m.visible=false;sc.add(m);return m});
 function trainFx(dt,now){const n=S.cl?S.cl.n:0,j=S.cs.findIndex(c=>cT(c)==13);if(n!=clN){clN=n;if(n&&j>=0){(S.cl.a||[]).forEach(([k,x,z],i)=>{const m=im3({k:['wood','iron','mush'][k],n:1});m.position.set(x,.2,z);sc.add(m);fly.push({m,x,z,t:-i*.09})});const a=at(vx-CARL*(NB+j));if(dist(q3,a.x,a.z)<10)sn(620,.1)}}
@@ -927,13 +954,13 @@ const dfc=.5+.5*Math.cos(T*.04),lit=Math.min(1,dfc+.35*cnt(8));amb.intensity=.48
 drawTracks();
 if(S.v!=iv){im.forEach(m=>sc.remove(m));im=S.it.map(o=>{const m=im3(o);m.position.set(o.x,.02,o.z);m.o=o;m.big=isT(o.k)||o.k=='bolt';if(isT(o.k))m.rotation.y=.5;sc.add(m);return m});iv=S.v}
 im.forEach((m,i)=>{if(m.big){m.position.y=.12+Math.sin(now*3+i)*.07;m.scale.setScalar(1.15);if(m.o.k=='bolt')m.rotation.y=now*2}});
-const ec=S.cs.map((c,i)=>eff(i)),of=S.cs.map((c,i)=>off3(i)?1:0),k2=ec.join()+'/'+of.join('');if(k2!=ck){ck=k2;cars.forEach(c=>sc.remove(c));const od=cars;cars=ec.map((c,i)=>{const g=carM(c);if(of[i])greyM(g);g.o=0;return g});cars.forEach(c=>sc.add(c));{const q=cB(2);if(q)q.add(fire)}rs=is2=null;rsK=ik='';if(S.up!=lup){lup=S.up;const i=S.cs.findIndex(c=>cT(c)==S.ut);if(i>=0){const a=at(S.ex-CARL*(NB+i));burst(a.x,1.6,a.z,'*#ffd23f',22,6);burst(a.x,1.6,a.z,'*'+CT[S.ut][4],14,5);ding()}}}
+const ec=S.cs.map((c,i)=>eff(i)),of=S.cs.map((c,i)=>off3(i)?1:0),gh=[-1,...S.cs.keys()].map(i=>gRn(i,gLv())&&!of[i]?1:0),k2=ec.join()+'/'+of.join('')+'/'+gh.join('');for(const k in GHM)GHM[k].opacity=.5+Math.sin(now*2.6)*.09;if(k2!=ck){ck=k2;ghoM(eng,gh[0]);cars.forEach(c=>sc.remove(c));const od=cars;cars=ec.map((c,i)=>{const g=carM(c);if(of[i])greyM(g);else if(gh[i+1])ghoM(g,1);g.o=0;return g});cars.forEach(c=>sc.add(c));rs=is2=null;rsK=ik='';if(S.up!=lup){lup=S.up;const i=S.cs.findIndex(c=>cT(c)==S.ut);if(i>=0){const a=at(S.ex-CARL*(NB+i));burst(a.x,1.6,a.z,'*#ffd23f',22,6);burst(a.x,1.6,a.z,'*'+CT[S.ut][4],14,5);ding()}}}
 const gp=gapOf();cars.forEach((g,i)=>{const t=gp>=0&&i>=gp?1:0;g.o+=(t-g.o)*Math.min(1,dt*14);if(g.gem){g.gem.rotation.y=now*2;const gy=g==cB(1)?Math.max(2.75,1.4+Math.min(S.rl,24)*.13):2.75;g.gem.position.y=gy+Math.sin(now*3)*.08;if(g.ring)g.ring.position.y=gy}if(g.ring)g.ring.rotation.y=-now*2.4});
 const run=!S.over&&!sh&&!(S.rest>0),pl2=(g,j)=>{const a=at(vx-CARL*(j+(g.o||0)));g.position.set(a.x,run?Math.abs(Math.sin(now*9+j))*.025:0,a.z);g.rotation.set(0,a.ry,0)};[eng,...cars].forEach(pl2);const bT=cB(2),bC=cB(0),bS=cB(1);
 if(S.over&&!S.win&&!S.saved){eng.rotation.z=-.22;eng.position.y=.05;eng.rotation.x=.25;if(!boom){boom=1;const a=at(vx);[0xff7a2a,0xffd23f,0x3a3d4e].forEach(c=>burst(a.x,1.2,a.z,c,16,7));sn(90,.6)}}
-const wv=1-S.heat/100;if(bT){const w=bT.water,n=w.win;w.scale.set(n?1.4:1.76,Math.max(.02,(n?.46:.9)*wv),n?.85:.8);w.position.y=n?1.19+.23*wv:.75+.45*wv}if(bC)bC.gear.position.y=S.busy?1.78+Math.abs(Math.sin(now*12))*.24:1.9;fire.visible=!!S.fire;fire.scale.y=.8+Math.sin(now*25)*.3;
+const wv=1-S.heat/100;if(bT){const w=bT.water,n=w.win;w.scale.set(n?1.4:1.76,Math.max(.02,(n?.46:.9)*wv),n?.85:.8);w.position.y=n?1.19+.23*wv:.75+.45*wv}craftFx(dt,bC);fireFx(dt,now);
 const ta=at(vx-CARL*Math.max(1,slotOf(2))),ca=at(vx-CARL*Math.max(1,slotOf(0))),ea=at(vx);wl.visible=!sh&&!S.over&&S.heat>50&&(S.heat<75||now%.6<.4);wl.position.set(ta.x,3.1,ta.z);const wt2=S.fire?'불이야! 물!':'물이 부족해요!';if(wl.t!=wt2)wl.set(wt2);
-const ct=(S.cm?'버섯 '+S.cm+' · ':'')+'나무 '+S.cw+' · 철 '+S.ci;cl2.visible=!sh&&!S.over&&(S.cw>0||S.ci>0||S.cm>0||dist(q3,ca.x,ca.z)<3.5);cl2.position.set(ca.x,2.9,ca.z);if(cl2.t!=ct)cl2.set(ct);
+const ct=(S.cm?'버섯 '+S.cm+' · ':'')+'나무 '+S.cw+' · 철 '+S.ci;cl2.visible=!sh&&!S.over&&(S.cw>0||S.ci>0||S.cm>0||dist(q3,ca.x,ca.z)<3.5);cl2.position.set(ca.x,cl2.position.y+((S.busy?3.75:2.9)-cl2.position.y)*Math.min(1,dt*8),ca.z);if(cl2.t!=ct)cl2.set(ct);
 cd.visible=S.rest>0&&!sh&&!tuHold(ids);cd.position.set(ea.x,3.2,ea.z);const cs2=Math.ceil(S.rest||0)+'';if(cd.visible&&cd.t!=cs2){cd.set(cs2);if(S.rest<4)sn(700,.08)}const cz=S.rest<4?8:6;cd.scale.set(cz*1.6,cz*1.6/6,1);
 if(S.rl!=rk){if(rk>=0&&S.rl>rk)sn(880,.07);rk=S.rl}const rn3=Math.min(S.rl,24);if(bS&&rsK!==rn3){rsK=rn3;if(rs)bS.remove(rs);rs=railsOn(rn3);bS.add(rs)}
 const ik2=S.cw+','+S.ci+','+(S.cm||0);if(bC&&ik2!=ik){ik=ik2;if(is2)bC.remove(is2);is2=new THREE.Group();if(S.cm){const w=im3({k:'mush',n:Math.min(S.cm,4)});w.position.set(0,1.95,0);w.scale.setScalar(.7);is2.add(w)}if(S.cw){const w=im3({k:'wood',n:Math.min(S.cw,6)});w.position.set(-.64,1.1,0);w.scale.setScalar(.8);is2.add(w)}if(S.ci){const r=im3({k:'iron',n:Math.min(S.ci,6)});r.position.set(.64,1.1,0);r.scale.setScalar(.8);is2.add(r)}bC.add(is2)}
@@ -966,7 +993,7 @@ const th=ph<.55?.9-2.1*(ph/.55):-1.2+2.1*((ph-.55)/.45);e.m.rotation.y=Math.atan
 else if(e.hm&&h.k=='car'){e.hm.position.set(0,1.5+Math.sin(now*3)*.04,0);e.hm.rotation.set(0,-e.m.rotation.y,0);e.m.arms.forEach(a=>a.rotation.x=-2.9);if(e.tg)e.tg.position.y=3.6;if(e.hm.gem)e.hm.gem.rotation.y=now*2}
 else if(e.hm){if(tl3&&h.k!='bucket'){e.hm.position.set(.5,.3,.18);e.hm.rotation.set(0,-Math.PI/2,-.25)}else{e.hm.position.set(0,h.k=='bucket'?.3:.42,.62);e.hm.rotation.set(0,h.k=='rail'?0:0,0);e.m.arms.forEach(a=>a.rotation.x=-1.25)}}
 // 괴물에게 당한 동안은 보이지 않음
-e.m.visible=S.dn[u]==null;if(e.tg)e.tg.visible=e.m.visible;
+if(load(h)>=.18&&e.w>.5&&Math.random()<dt*3)burst(e.l.x,1.75,e.l.z,0x9fe0ff,1,2.4);e.m.visible=S.dn[u]==null;if(e.tg)e.tg.visible=e.m.visible;
 // 물 푸는 동안: 양동이를 기울이고 머리 위에 진행 막대
 const sv=S.sc&&S.sc[u];if(sv!=null&&!e.pb){const mk=(c,o)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({color:c,depthTest:false}));s.center.set(0,.5);s.renderOrder=o;sc.add(s);return s};e.pb=[mk(0x2f2a45,8),mk(0x3fb0ff,9)];e.pv=0}
 if(e.pb){e.pb.forEach(s=>s.visible=sv!=null);if(sv!=null){e.pv=Math.min(1,Math.max(sv,(e.pv||0)+(e.pv<sv+.12?dt:0)));e.pb[0].position.set(e.l.x-.7,2.25,e.l.z);e.pb[0].scale.set(1.4,.26,1);e.pb[1].position.set(e.l.x-.64,2.25,e.l.z);e.pb[1].scale.set(Math.max(.01,1.28*e.pv),.15,1);if(e.hm&&h.k=='bucket'){e.hm.position.set(0,.02+Math.sin(now*9)*.06,.72);e.hm.rotation.x=.75}if(Math.random()<dt*14)burst(e.l.x+Math.sin(e.m.rotation.y)*.8,.15,e.l.z+Math.cos(e.m.rotation.y)*.8,0x7fd0ff,2,2)}else e.pv=0}});
@@ -990,7 +1017,7 @@ dexT();tut(dt,now);trainFx(dt,now);gunFx(dt);mood(dt,ids,now);RD.render(sc,CM);
 if(!sh&&!S.over&&bix(S.leg)!=bnB){bnB=bix(S.leg);bnT=0;sn(520,.3);sn(780,.45)}if(bnT<5){bnT+=dt;BN.style.display=bnT<5?'block':'none';BN.style.top=TU&&innerWidth>600?'150px':'54px';if(bnT<5)banner(BN.getContext('2d'),bnB,bnT)}
 const X=stX(S.leg),x0=stX(S.leg-1),fast=sidx()>=0,left=Math.max(0,(S.pa.length-S.ex-1.1)|0),dot=(c,t,n)=>`<span class=it><i style="background:${c}"></i>${t} <b>${n}</b></span>`;
 const hu=`<div class=hl><b>${dd}m</b> · ${bioOf(S.leg).n} ${S.leg}/${LEGS}${dot('#ffc21f','볼트',S.coin)}</div>`+(sh?`<small>${S.cs.length?S.cs.map((c,i)=>(i+1)+'. '+CN(c)).join('<br>'):''}</small>`:
-`<div class="bar p"><i style="width:${cl3((ea.x-x0)/(X-x0)*100,0,100)}%;background:#4cae5c"></i><em>휴게소까지 ${Math.max(0,X-ea.x|0)}m</em></div><div class="bar p"><i style="width:${100-S.heat}%;background:${S.heat>75?'#e0405c':S.heat>50?'#f0892e':'#3f9be8'}"></i><em>물탱크 ${Math.round(100-S.heat)}%</em></div><div>${dot('#9a6636','나무',S.cw)}${dot('#8fa3c4','철',S.ci)}${S.cm?dot('#d8433c','버섯',S.cm):''}${dot('#4b3f5e','선로',S.rl+'/'+rC8()+(S.rl>=rC8()?' 가득!':''))}</div>${bnB>0&&OPT.gd?`<div style='max-width:250px;font-size:14px;line-height:1.35'${S.lv?' class=warn':''}>${S.lv?'용암 열기! 물이 50% 빨리 줄어요':bioOf(S.leg).e}</div>`:''}<div class="${!fast&&left<5?'warn':''}">남은 선로 ${fast?'연결 완료!':left+'칸'}${!fast&&cnt(5)>3?' · 휴게소까지 '+route().length+'개 필요':''}${S.rest>0?tuHold(ids)?' · 튜토리얼이 끝나면 출발':' · 출발까지 '+Math.ceil(S.rest)+'초':''}</div>`)+(OPT.gd&&!tuX?`<div class=goal>${goal()}</div>`:'');
+`<div class="bar p"><i style="width:${cl3((ea.x-x0)/(X-x0)*100,0,100)}%;background:#4cae5c"></i><em>휴게소까지 ${Math.max(0,X-ea.x|0)}m</em></div><div class="bar p"><i style="width:${100-S.heat}%;background:${S.heat>75?'#e0405c':S.heat>50?'#f0892e':'#3f9be8'}"></i><em>물탱크 ${Math.round(100-S.heat)}%${enS()?' · 에너지 +'+enS()+'%':''}</em></div><div>${dot('#9a6636','나무',S.cw)}${dot('#8fa3c4','철',S.ci)}${S.cm?dot('#d8433c','버섯',S.cm):''}${dot('#4b3f5e','선로',S.rl+'/'+rC8()+(S.rl>=rC8()?' 가득!':''))}</div>${bnB>0&&OPT.gd?`<div style='max-width:250px;font-size:14px;line-height:1.35'${S.lv?' class=warn':''}>${S.lv?'용암 열기! 물이 50% 빨리 줄어요':bioOf(S.leg).e}</div>`:''}<div class="${!fast&&left<5?'warn':''}">남은 선로 ${fast?'연결 완료!':left+'칸'}${!fast&&cnt(5)>3?' · 휴게소까지 '+route().length+'개 필요':''}${S.rest>0?tuHold(ids)?' · 튜토리얼이 끝나면 출발':' · 출발까지 '+Math.ceil(S.rest)+'초':''}</div>`)+(OPT.gd&&!tuX?`<div class=goal>${goal()}</div>`:'');
 if(hu!=hud0||$('h3').cur!=2){hud0=hu;$('h3').cur=2;$('h3').innerHTML=hu}
 const m=$('m3'),dn0=S.dn[me.uid];m.style.display=S.over||dn0!=null?'block':'none';if(!S.over&&dn0!=null)m.textContent='괴물에게 당했어요\n'+Math.ceil(dn0)+'초 뒤에 돌아와요';if(S.over)m.textContent=(S.win?'클리어!':S.saved?'저장 완료':'GAME OVER')+'\n'+S.msg;
 if(S.tpn!=lt){lt=S.tpn;if(S.tp&&(!S.tu||S.tu==me.uid))toast(S.tp)}}
@@ -999,7 +1026,7 @@ return{rt,stX,stZ,late(i){const a=at(S.ex);q3.x=a.x+i;q3.z=a.z+2.5;if(hit(q3.x,q
 // 방장이 다른 탭을 볼 때도 친구들의 게임이 멈추지 않게 계산만 이어감
 back(){const a=at(S.ex+1.5);q3.x=a.x;q3.z=a.z+1.6;if(hit(q3.x,q3.z))free()},
 bg(t){const ids=pids();if(ids[0]!=me.uid)return;for(;t>0&&mode=='game';t-=.05){bc=t>.05?-1:1;sim(.05,ids)}},
-tick(dt){const ids=pids();fixPos();q3.sp=K.sp||K.Enter?1:0;q3.sl=(bAt(q3.x)==2?.8:1)*(cnt(12)>3?1.15:1);const dn=S.dn[me.uid]!=null;if(dn||wasD){const a=at(S.ex-1);q3.x=a.x;q3.z=a.z+1.7;if(hit(q3.x,q3.z))free()}wasD=dn;if(ids[0]!=me.uid)sent=null;
+tick(dt){const ids=pids();fixPos();q3.sp=K.sp||K.Enter?1:0;q3.sl=(bAt(q3.x)==2?.8:1)*(cnt(12)>3?1.15:1)*(1-load(S.H[me.uid]));const dn=S.dn[me.uid]!=null;if(dn||wasD){const a=at(S.ex-1);q3.x=a.x;q3.z=a.z+1.7;if(hit(q3.x,q3.z))free()}wasD=dn;if(ids[0]!=me.uid)sent=null;
 const[dx,dz]=S.over||dn?[0,0]:keyD(),mv=S.over||dn?0:walk(dt,dx,dz,(mx,mz)=>{
 if(mx&&!hit(q3.x+mx,q3.z))q3.x+=mx;else if(mx&&!mz)nudge(mx,0);
 if(mz&&!hit(q3.x,q3.z+mz))q3.z+=mz;else if(mz&&!mx)nudge(0,mz)});
