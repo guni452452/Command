@@ -346,6 +346,8 @@ const dexOf=()=>((me&&UD[me.uid])||my||{}).dex||{},skOn=k=>!k||dexOf()[SKN[k][1]
 function dexUp(o){const d=UD[me.uid]||my,x=Object.assign({},d.dex),u={};for(const k in o)if((x[k]||0)<o[k])u[k]=x[k]=o[k];if(!Object.keys(u).length)return 0;d.dex=my.dex=x;db.ref('users/'+me.uid+'/dex').update(u).catch(()=>{});return 1}
 // 도감이 생기기 전의 기록으로 이미 지나간 지형을 채워 줌 (버전 2는 지형 순서가 무작위라 클리어만 알 수 있음)
 function dexOld(){const d=UD[me.uid]||my,m=Math.max(d.best3||0,d.bestA||0),o={};let a=0;for(let b=0;b<5;b++){const e=a+BIO[b].len*(b<4?3:2);if(m>a)o['r'+b]=m>=e-4?2:1;a=e}if(d.bestA>=a-4)o.a1=1;if(d.bestV>=836)o.a2=1;dexUp(o)}
+// 모험모드 버전 2는 모험 난이도로 우주까지(휴게소 14곳) 깬 사람만 열 수 있음. 쉬움~어려움 클리어로는 안 열림
+const advOK=u=>{const d=UD[u];return!!d&&(!!(d.dex||{}).a1||d.bestA>=620)};
 // 게임에서는 방장이 고른 기관차가 달림
 const skGo=()=>{const u=UD[R]?R:pids()[0];return cl3(((UD[u]||{}).skin|0),0,SKN.length-1)};
 function mkWag(k,i){const S=SKN[k],c=S[2],g=chassis(c[3]);g.add(bm(1.96,.42,1,i==1?c[4]:c[0],0,.86,0));S[5][i].forEach(b=>g.add(bm(...b)));return g}
@@ -502,7 +504,7 @@ const pv=new THREE.Vector3(),arw=(id,x)=>{const e=$(id);pv.set(x,1,-2.4).project
 const tt=lab('위험한 모험',5.4);tt.position.set(8,3.4,-2.4);sc.add(tt);
 const DCO=[0x4cae5c,0x3f86e8,0xf0892e,0xe0405c];
 sc.add(bm(10.9,.1,2.1,0x4b3f5e,8,.05,3));
-// 모든 맵을 깨면 모험 칸 위에 화살표가 생기고, 그 옆에서 Space를 누르면 모험모드 버전 2로 바뀜
+// 모험 난이도를 우주까지 깬 사람이 있으면(advOK) 모험 칸 위에 화살표가 생기고, 그 옆에서 Space를 누르면 모험모드 버전 2로 바뀜
 const V2C=0x8a3fd0,ar=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.lineJoin='round';x.lineWidth=10;x.strokeStyle='#4a2a00';x.fillStyle='#ffd23f';x.beginPath();[[34,8],[62,8],[62,44],[86,44],[48,88],[10,44],[34,44]].forEach(q=>x.lineTo(...q));x.closePath();x.stroke();x.fill();const m=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));m.scale.set(1.3,1.3,1);m.renderOrder=9;return m})();ar.visible=false;sc.add(ar);let uk=0;const v2=()=>uk&&!!RM.v2,nr2=()=>uk&&!RM.save&&Math.abs(q3.x-11.75)<2.3&&Math.abs(q3.z-3)<3.2;
 // 난이도 그림: 칸마다 하나씩, 막대 위에는 지금 고른 난이도 그림이 보임
 const DPC=[[0,1],[1,2],[2,3],[3,0],[7,10]].map(([b,k])=>{const t=new THREE.CanvasTexture(mkPic(b,k));t.anisotropy=4;return t}),mkP=(w,d,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:DPC[i]}));m.rotation.x=-Math.PI/2;return m};
@@ -518,7 +520,7 @@ const lbl=flat(2.6,1.3,'시작',null,'#4a2a00');lbl.position.set(8,.5,8.6);sc.ad
 const pl={},C0=4.25,HX=1.6,HZ=1.12;let bx=6.75,bv=0,own=0,pushT=-9,setT=-9,t=0,pr=0,lk=1,pbx=6.75,mvT=0,mvSeen=0,sx0=6.75,hh='';const zn=()=>cl3(Math.round((bx-C0)/2.5),0,lk?2:3),near=(x,z)=>Math.abs(x-bx)<HX&&Math.abs(z-3)<HZ;
 return{max:()=>lk?2:3,v2,act(){if(nr2()&&!$('set').classList.contains('on')){rref.child('v2').set(RM.v2?null:1);ding()}},push:()=>own||t-setT<.5,bx:()=>bx,zone:zn,tick(dt){t+=dt;q3.sl=1;FG.style.display=BN.style.display='none';$('m3').style.display='none';$('hint').style.display='none';Object.values(ARR).forEach(d=>d.style.display='none');
 const ids=Object.keys(RM.players||{}).sort(),[dx,dz]=keyD();
-uk=ids.some(u=>UD[u]&&UD[u].clr);lk=!uk&&!ids.some(u=>UD[u]&&(UD[u].best3>=300||UD[u].bestA!=null));const hi=C0+(lk?5:7.5);
+uk=ids.some(advOK);lk=!uk&&!ids.some(u=>UD[u]&&(UD[u].clr||UD[u].best3>=300||UD[u].bestA!=null));const hi=C0+(lk?5:7.5);
 const mv=walk(dt,dx,dz,(mx,mz)=>{[[mx,0],[0,mz]].forEach(([a,b])=>{let x=q3.x+a,z=q3.z+b;if(x<.7||x>15.3||z<.7||z>11.3)return;
 if(near(x,z)&&!near(q3.x,q3.z)){const nb=bx+a*.6;if(a&&nb>=C0-.6&&nb<=hi+.6){bx=nb;bv=cl3(a*.6/dt,-5,5);pushT=t;own=1;x=q3.x+a*.6}else return}q3.x=x;q3.z=z})});
 if(own){const c=C0+zn()*2.5;if(t-pushT>.1)bv+=(c-bx)*45*dt;bv*=Math.exp(-7*dt);if(t-pushT>.05)bx=cl3(bx+bv*dt,C0-.6,hi+.6);if(t-pushT>.3&&Math.abs(bv)<.04&&Math.abs(c-bx)<.02){bx=c;bv=0;own=0;setT=t}}
@@ -532,7 +534,7 @@ ar.visible=!!uk;ar.position.set(11.75,3.5+Math.abs(Math.sin(t*3.5))*.4,3);if(nr2
 const p=RM.rdy?cl3((Date.now()+off-RM.rdy)/2000,0,1):0;pr+=((p>0?1:0)-pr)*Math.min(1,dt*12);pad.position.y=.32-.16*pr;fill.position.y=.33-.16*pr;lbl.position.y=.5-.16*pr;fill.scale.x=Math.max(.001,p*p);
 const lt2=RM.save?'이어하기':'시작';if(lbl.t!=lt2)lbl.set(lt2);$('sv').style.display=RM.save?'block':'none';if(RM.save)$('svt').textContent='저장된 진행: 휴게소 '+RM.save.leg+' · '+RM.save.m+'m'+(RM.save.d!=null?' · '+DF3[RM.save.d]:'');$('sx2').style.display=boss()?'':'none';
 pv3(sc,pl,ids,t,mv,null,recOf);cam3(8,3.6,Math.min(1,CM.right/9.3));train();arw('ta0',2.2);arw('ta1',14.9);dl.castShadow=!!OPT.sh;
-const h=`<b>로비</b> ${ids.length}/4 · <b>난이도</b> ${DF3[zz]}<br><small>WASD·방향키 이동 · Shift 대시 · Enter 채팅<br>◀ ▶ 또는 Q·E: 열차 바꾸기<br>막대를 밀어 난이도 조절 · 모두 시작 발판에 2초${lk?'<br>모험 난이도는 300m 이상 달성하면 열려요':uk?'<br>노란 화살표 옆에서 Space: 모험모드 버전 2':''}</small>`;if(h!=hh||$('h3').cur!=1){hh=h;$('h3').cur=1;$('h3').innerHTML=h}RD.render(sc,CM)}}}
+const h=`<b>로비</b> ${ids.length}/4 · <b>난이도</b> ${DF3[zz]}<br><small>WASD·방향키 이동 · Shift 대시 · Enter 채팅<br>◀ ▶ 또는 Q·E: 열차 바꾸기<br>막대를 밀어 난이도 조절 · 모두 시작 발판에 2초${lk?'<br>모험 난이도는 300m 이상 달성하면 열려요':uk?'<br>노란 화살표 옆에서 Space: 모험모드 버전 2':'<br>모험을 우주까지 깨면 버전 2가 열려요'}</small>`;if(h!=hh||$('h3').cur!=1){hh=h;$('h3').cur=1;$('h3').innerHTML=h}RD.render(sc,CM)}}}
 // ---------- 3D 철도 게임 ----------
 function b3(seed,svd,gd){const sc=new THREE.Scene();sc.background=new THREE.Color();const[amb,dl]=lights(sc),cW=new THREE.Color(0xffffff),cM=new THREE.Color(0x9db4ff);
 const hs=(a,b)=>{let h=Math.imul(a|0,374761393)^Math.imul(b|0,668265263);h=Math.imul(h^(h>>>13),1274126177);return(h^(h>>>16))>>>0},h01=(x,z)=>hs(x*31+seed,z*17+7)/4294967296;
