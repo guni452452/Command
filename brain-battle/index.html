@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>브레인 배틀 IQ 10</title>
+<meta name="claude:search" content="한국어 두뇌 시험. 열 문제를 풀면 고민한 시간의 티어와 난이도로 별과 점수를 매기고 예측 IQ와 상위 퍼센트를 성적표로 보여준다. 분홍색 OMR 답안지와 시험지 모양의 IQ 테스트, 퀴즈 게임.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--pink:#ee5c7c;--deep:#a81840;--pale:#ffe9ed;--ink:#19151a;--paper:#fffdfc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pink);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+[hidden]{display:none!important}
+main{max-width:1160px;margin:auto;padding:clamp(16px,4vw,48px) 16px}
+h1,h2{font-family:"Nanum Myeongjo",AppleMyungjo,Batang,serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(21px,3vw,28px);line-height:1.45}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1c5bd8;outline-offset:3px}
+.go{background:var(--ink);color:#fff;border:0;border-radius:4px;min-height:54px;padding:12px 28px;font-weight:700;font-size:18px}
+.go:hover{background:#40343f}.go:disabled{background:#cfc4c8;color:#5e5258;cursor:default}
+.ghost{background:none;border:2px solid var(--ink);border-radius:4px;min-height:54px;padding:10px 24px;font-weight:700}
+.paper{background:var(--paper);box-shadow:10px 10px 0 var(--deep);padding:clamp(20px,4vw,44px)}
+#intro .paper{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,56px);align-items:center}
+#brain{width:100%;display:block;background:var(--pale);border:2px solid var(--pink)}
+#intro .lead{margin:16px 0 22px;font-size:17px}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin:0 0 24px;padding:0;list-style:none;text-align:center}
+.tiers li{padding:10px 4px;font-size:14px;line-height:1.4}.tiers li+li{border-left:1px solid var(--ink)}
+.tiers b{display:block;font-size:17px}
+.star{color:var(--deep);letter-spacing:1px;white-space:nowrap}
+#exam{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start}
+.top{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:end;border-bottom:3px double var(--ink);padding-bottom:14px;margin-bottom:22px}
+.top strong{font-size:18px}
+#clock{font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#tier{font-weight:700;color:var(--deep)}
+#fig{margin:22px auto;max-width:430px}#fig svg{display:block;width:100%;height:auto}#fig.wide{max-width:640px}
+#fig .nums{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:clamp(22px,4vw,32px);font-weight:700}
+.nums span{border-bottom:3px solid var(--ink);padding:0 10px}.nums .q{border-color:var(--pink);color:var(--deep)}
+#fig ul{margin:0;padding:16px 20px 16px 38px;border:1.5px solid var(--ink)}
+#opts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 20px}
+#opts button{background:#fff;border:2px solid #cdbfc4;border-radius:4px;min-height:60px;padding:8px 6px;font-weight:600;font-size:17px;display:grid;justify-items:center;align-content:center;gap:6px}
+#opts svg{width:100%;max-width:84px;display:block}
+#opts button:hover{border-color:var(--pink)}
+#opts button[aria-pressed=true]{border-color:var(--ink);background:var(--pale)}
+.bub{display:inline-grid;place-items:center;width:20px;height:30px;border:1.5px solid var(--pink);border-radius:10px;color:var(--deep);font-size:13px;line-height:1;background:#fff}
+[aria-pressed=true]>.bub,.bub.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#omr{background:var(--paper);border-top:14px solid var(--deep);padding:16px;box-shadow:8px 8px 0 var(--deep)}
+#omr h3{margin:0 0 8px;color:var(--deep);font-size:16px}
+.row{display:flex;gap:7px;align-items:center;padding:4px 6px;border-top:1px solid #f6b9c5}
+.row>b{width:22px;font-variant-numeric:tabular-nums}.row .star{margin-left:auto;font-size:13px}
+.row.now{background:var(--pale)}
+#stamp{border:3px solid var(--deep);padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+#stamp.no{border-color:var(--ink)}
+#stamp strong{font-size:22px;display:block;line-height:1.3}
+#stamp:not([hidden]){animation:hit .25s ease-out}
+@keyframes hit{from{transform:scale(1.08);opacity:0}}
+@media(prefers-reduced-motion:reduce){#stamp:not([hidden]){animation:none}}
+.res{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(20px,4vw,48px);align-items:center;margin:28px 0}
+#iq{font-size:clamp(96px,17vw,168px);line-height:.95;font-weight:700;color:var(--deep);font-variant-numeric:tabular-nums}
+.say{font-size:clamp(21px,3vw,27px);font-weight:700;line-height:1.4;margin-top:12px}
+#curve{width:100%;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:10px 36px;border-block:3px double var(--ink);padding:14px 0;margin-bottom:20px}
+.facts b{font-size:24px;display:block;line-height:1.3}
+#marks details{border-bottom:1px solid #ddcdd2}
+#marks summary{display:grid;grid-template-columns:44px 1fr 92px 130px 84px;gap:8px;align-items:center;min-height:48px;cursor:pointer;list-style:none}
+#marks summary::-webkit-details-marker{display:none}
+#marks summary span:last-child{text-align:right;font-weight:700}
+#marks details p{padding:4px 0 16px 52px}
+.ox{font-weight:700;color:var(--deep)}
+.note{font-size:14px;color:#594d53;margin:20px 0;max-width:72ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){#exam{grid-template-columns:1fr}#omr{max-width:none}}
+@media(max-width:640px){#intro .paper,.res{grid-template-columns:1fr}#opts.text{grid-template-columns:1fr}#opts.text button{display:flex;justify-content:flex-start;gap:14px;padding:8px 14px;min-height:50px}#opts:not(.text){grid-template-columns:repeat(3,1fr)}
+#marks summary{grid-template-columns:34px 1fr 70px;padding:8px 0}#marks summary span:nth-child(4){grid-column:2}#marks details p{padding-left:42px}.paper{box-shadow:5px 5px 0 var(--deep)}}
+</style></head><body><main>
+<section id="intro"><div class="paper">
+<div><h1>브레인 배틀 IQ 10</h1>
+<p class="lead">열 문제, 제한 시간은 없습니다. 대신 얼마나 고민했는지 전부 기록됩니다. 빨리 맞힐수록, 어려운 문제를 맞힐수록 점수가 커집니다.</p>
+<ul class="tiers"><li><b>1티어</b>1분 이내<br><span class="star">★★★★</span></li><li><b>2티어</b>1분 20초<br><span class="star">★★★</span></li><li><b>3티어</b>5분 미만<br><span class="star">★★</span></li><li><b>4티어</b>5분 이상<br><span class="star">★</span></li></ul>
+<button class="go" id="start">시험 시작</button></div>
+<svg id="brain" viewBox="0 0 420 408" role="img" aria-label="OMR 답안지의 까맣게 칠한 칸들이 뇌 모양을 이룬 그림"></svg>
+</div></section>
+<section id="exam" hidden><div class="paper">
+<div class="top"><div><strong id="no"></strong><br><span id="level"></span></div><div><span id="clock" role="timer">0:00</span> <span id="tier"></span></div></div>
+<h2 id="ask" tabindex="-1"></h2><div id="fig"></div><div id="opts"></div>
+<button class="go" id="submit">답안 제출</button>
+<div id="stamp" role="status" hidden><div><strong id="verdict"></strong><span id="gain"></span></div><button class="go" id="next">다음 문제</button></div>
+</div><aside id="omr" aria-label="답안지"></aside></section>
+<section id="result" hidden><div class="paper">
+<h1 id="bye" tabindex="-1">수고하셨습니다</h1>
+<div class="res"><div><p>예측 IQ</p><div id="iq"></div><p id="range"></p></div><div><svg id="curve" viewBox="0 0 560 250" role="img" aria-label="IQ 분포에서 내 위치"></svg><p class="say" id="say"></p></div></div>
+<div class="facts" id="facts"></div><div id="marks"></div>
+<p class="note">맞힌 문제의 난이도와 풀이 시간을 문항반응이론(IRT) 방식으로 계산한 추정치입니다. 상위 퍼센트는 평균 100, 표준편차 15인 IQ 분포를 기준으로 합니다. 문항 난이도는 실제 한국인 표본으로 검증한 값이 아니므로 공식 지능검사를 대신하지 않습니다.</p>
+<div class="acts"><button class="go" id="copy">결과 복사</button><button class="ghost" id="again">다시 풀기</button></div>
+</div></section>
+</main><script>{
+const $=i=>document.getElementById(i),K='brain-battle-v1',I='#19151a',P='#ee5c7c';
+const svg=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg>`;
+// 3x3 행렬: 마지막 칸은 물음표
+const grid=f=>svg(312,312,Array.from({length:9},(_,n)=>{const x=6+n%3*100,y=6+(n/3|0)*100;
+  return `<rect x="${x}" y="${y}" width="100" height="100" fill="${n==8?'#ffe9ed':'#fff'}" stroke="${I}" stroke-width="2"/>`+(n==8?`<text x="${x+50}" y="${y+66}" font-size="46" font-weight="700" text-anchor="middle" fill="#a81840">?</text>`:`<g transform="translate(${x},${y})">${f(n/3|0,n%3)}</g>`)}).join(''));
+const arrow=a=>`<g transform="rotate(${a} 50 50)"><path d="M50 82V30" stroke="${I}" stroke-width="9"/><path d="M50 12 72 42H28z" fill="${I}"/></g>`;
+const shape=(s,n,f)=>{const at=[[[50,50]],[[28,50],[72,50]],[[50,27],[27,70],[73,70]]][n-1],c=[['#fff'],[P],[I]][f][0];
+  return at.map(([x,y])=>`<g transform="translate(${x},${y})" fill="${c}" stroke="${I}" stroke-width="3">${['<circle r="16"/>','<rect x="-15" y="-15" width="30" height="30"/>','<path d="M0-18 18 14H-18z"/>'][s]}</g>`).join('')};
+const spokes=m=>Array.from({length:8},(_,i)=>m>>i&1?`<path d="M50 50V12" stroke="${I}" stroke-width="7" stroke-linecap="round" transform="rotate(${i*45} 50 50)"/>`:'').join('')+`<circle cx="50" cy="50" r="5" fill="${P}"/>`;
+const pol=(r,a)=>[50+r*Math.sin(a*Math.PI/180),50-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));
+const dial=(d,q,n)=>{const[x,y]=pol(40,d*45),[u,v]=[[66,20],[66,66],[20,66],[20,20]][q];
+  return `<circle cx="50" cy="50" r="40" fill="#fff" stroke="${I}" stroke-width="2"/><polygon points="${Array.from({length:n},(_,i)=>pol(13,i*360/n)).join(' ')}" fill="none" stroke="${I}" stroke-width="3"/><rect x="${u}" y="${v}" width="14" height="14" fill="${P}" stroke="${I}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="8" fill="${I}"/>`};
+const nums=a=>`<div class="nums">${a.map(n=>`<span>${n}</span>`).join('')}<span class="q">?</span></div>`;
+const list=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+const pic=s=>svg(100,100,s);
+const X=[0b10010110,0b01010011,0b00111001,0b11001010],xr=(r,c)=>{const R=k=>[X[k*2],X[k*2+1],X[k*2]^X[k*2+1]];return r<2?R(r)[c]:R(0)[c]^R(1)[c]},XA=xr(2,2);
+const cube=()=>{let s='';const p=(a,b,c)=>[160+(a-b)*32,20+(a+b)*18.5+c*36],q=(l,f)=>s+=`<polygon points="${l.map(v=>p(...v)).join(' ')}" fill="${f}" stroke="${I}" stroke-width="2"/>`;
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){q([[i,j,0],[i+1,j,0],[i+1,j+1,0],[i,j+1,0]],'#ffc2ce');q([[i,4,j],[i+1,4,j],[i+1,4,j+1],[i,4,j+1]],P);q([[4,i,j],[4,i+1,j],[4,i+1,j+1],[4,i,j+1]],'#a81840')}return svg(320,330,s)};
+// b: 가정한 난이도(표준편차 단위), p: 배점
+const Q=[
+{k:'수 추리',b:-2.2,p:20,t:'빈칸에 들어갈 수는?',f:nums([3,6,12,24]),o:['36','42','48','54','60'],a:2,e:'앞의 수에 2를 곱합니다. 24 × 2 = 48.'},
+{k:'언어 유추',b:-1.7,p:30,t:'‘의사 : 병원’과 같은 관계가 되려면, ‘판사 : ( )’의 빈칸은?',f:'',o:['법전','재판','변호사','법원','판결'],a:3,e:'직업과 그 직업인이 일하는 장소의 관계입니다.'},
+{k:'도형 행렬',b:-1.1,p:50,t:'규칙에 따라 물음표에 들어갈 그림은?',f:grid((r,c)=>arrow(r*90+c*45)),o:[225,315,270,90,0].map(a=>pic(arrow(a))),a:2,e:'오른쪽으로 갈 때마다 45도, 아래로 갈 때마다 90도씩 시계 방향으로 돕니다.'},
+{k:'논리 추론',b:-.5,p:80,t:'다섯 명이 달리기를 했고 동점은 없습니다. 4등은 누구인가요?',f:list(['나은은 3등이다.','가온은 나은보다 먼저 들어왔다.','라온은 가온보다 늦게 들어왔다.','다온은 라온 바로 다음에 들어왔다.','마루는 1등도 5등도 아니다.']),o:['가온','라온','나은','마루','다온'],a:1,e:'라온과 다온은 연달아 들어왔고 라온은 가온보다 늦으므로 4, 5등입니다. 마루는 1등이 아니므로 2등, 가온이 1등입니다.'},
+{k:'도형 행렬',b:0,p:120,t:'모양, 개수, 색의 규칙을 모두 만족하는 그림은?',f:grid((r,c)=>shape((r+c)%3,(r+2*c)%3+1,c)),o:[[1,1,1],[2,1,2],[1,2,2],[1,1,2],[0,1,2]].map(v=>pic(shape(...v))),a:3,e:'가로줄마다 세 모양과 세 개수가 한 번씩 나오고, 색은 세로줄마다 같습니다. 남은 것은 검은 사각형 한 개입니다.'},
+{k:'수 추리',b:.5,p:170,t:'빈칸에 들어갈 수는?',f:nums([1,2,6,15,31,56]),o:['81','87','92','96','105'],a:2,e:'차이가 1, 4, 9, 16, 25로 제곱수입니다. 다음 차이는 36이므로 56 + 36 = 92.'},
+{k:'공간 지각',b:1,p:240,t:'겉면을 모두 칠한 정육면체를 그림처럼 64조각으로 잘랐습니다. 정확히 두 면만 칠해진 조각은 몇 개인가요?',f:cube(),o:['8개','16개','20개','24개','32개'],a:3,e:'두 면이 칠해진 조각은 꼭짓점을 뺀 모서리에 있습니다. 모서리 12개 × 2조각 = 24개.'},
+{k:'논리 추론',b:1.4,p:330,t:'다섯 명은 각각 늘 진실만 말하거나 늘 거짓만 말합니다. 진실을 말하는 사람은?',f:list(['가: 우리 중 거짓말쟁이는 정확히 1명이다.','나: 우리 중 거짓말쟁이는 정확히 2명이다.','다: 우리 중 거짓말쟁이는 정확히 3명이다.','라: 우리 중 거짓말쟁이는 정확히 4명이다.','마: 우리 중 거짓말쟁이는 정확히 5명이다.']),o:['가','나','다','라','마'],a:3,e:'서로 모순이라 참은 많아야 하나입니다. 모두 거짓이면 ‘마’가 참이 되어 모순이므로, 한 명만 참이고 거짓말쟁이는 4명입니다.'},
+{k:'도형 행렬',b:1.9,p:450,t:'규칙에 따라 물음표에 들어갈 그림은?',f:grid((r,c)=>spokes(xr(r,c))),o:[XA^1,XA^16,XA^130,XA^40,XA].map(m=>pic(spokes(m))),a:4,e:'첫째와 둘째 칸을 겹쳐서 한쪽에만 있는 선은 남기고, 양쪽에 다 있는 선은 지우면 셋째 칸이 됩니다. 세로도 같습니다.'},
+{k:'복합 규칙',b:2.5,p:600,t:'왼쪽 위부터 차례로 변합니다. 여섯 번째 그림은?',f:svg(312,212,[0,1,3,6,2,0].map((d,i)=>{const x=6+i%3*100,y=6+(i/3|0)*100;return `<g transform="translate(${x},${y})"><rect width="100" height="100" fill="${i==5?'#ffe9ed':'#fff'}" stroke="${I}" stroke-width="2"/>${i==5?'<text x="50" y="66" font-size="46" font-weight="700" text-anchor="middle" fill="#a81840">?</text>':dial(d,(8-i)%4,3+i%3)}</g>`}).join('')),o:[[7,3,5],[6,3,5],[7,1,5],[7,3,3],[5,3,5]].map(v=>pic(dial(...v))),a:0,e:'검은 점은 시계 방향으로 1, 2, 3, 4, 5칸씩 이동합니다. 분홍 사각형은 시계 반대 방향으로 한 칸씩 돌고, 가운데 도형은 삼각형, 사각형, 오각형을 반복합니다.'}];
+const T=[{m:1,s:.25},{m:.85,s:.1},{m:.65,s:-.1},{m:.4,s:-.35}];
+const tier=s=>s<=60?0:s<=80?1:s<300?2:3;
+const score=(q,ok,s)=>ok?Math.round(q.p*T[tier(s)].m):0;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(4-n);
+const fmt=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+// 3모수 IRT + 정규 사전분포의 사후평균. 빨리 맞히면 더 어려운 문항을 맞힌 것으로 본다.
+const estimate=A=>{let w=0,m=0,v=0;for(let t=-4;t<=4;t+=.02){let L=Math.exp(-t*t/2);A.forEach((x,i)=>{const ok=x.c===Q[i].a,b=Q[i].b+(ok?T[tier(x.s)].s:0),p=.2+.8/(1+Math.exp(-1.7*(t-b)));L*=ok?p:1-p});w+=L;m+=L*t;v+=L*t*t}
+  m/=w;v=Math.sqrt(v/w-m*m);return{iq:Math.round(100+15*m),sd:Math.round(15*v)}};
+const top=iq=>{const z=(iq-100)/15,x=Math.abs(z),t=1/(1+.2316419*x),q=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return 100*(z>0?q:1-q)};
+const pct=p=>p<10?p.toFixed(1):String(Math.round(p));
+let st={on:0,A:[],el:0,pick:-1},base=0,tick,locked=false;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+const now=()=>(performance.now()-base)/1000;
+const show=id=>['intro','exam','result'].forEach(x=>$(x).hidden=x!==id);
+function omr(){const i=st.A.length-(locked?1:0);$('omr').innerHTML='<h3>답안지</h3>'+Q.map((q,n)=>{const a=st.A[n],c=a?a.c:n===i?st.pick:-1;return `<div class="row${n===i?' now':''}"><b>${n+1}</b>${[0,1,2,3,4].map(k=>`<span class="bub${k===c?' on':''}">${k+1}</span>`).join('')}<span class="star">${a?stars(a.c===q.a?4-tier(a.s):0):''}</span></div>`}).join('')}
+function time(){st.el=now();$('clock').textContent=fmt(st.el);$('tier').textContent=`${tier(st.el)+1}티어`}
+function choose(k){if(locked)return;st.pick=k;[...$('opts').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===k));$('submit').disabled=k<0;omr();save()}
+function ask(focus){locked=false;const i=st.A.length,q=Q[i];if(!q)return result(focus);show('exam');
+  $('no').textContent=`${i+1}번 / 10 · ${q.k}`;$('level').innerHTML=`난이도 ${Math.floor(i/2)+1}단계 · 배점 ${q.p}점`;$('ask').textContent=q.t;$('fig').innerHTML=q.f;$('fig').hidden=!q.f;
+  $('opts').className=q.o[0][0]==='<'?'':'text';$('opts').innerHTML=q.o.map((o,k)=>`<button aria-pressed="false" aria-label="${k+1}번${o[0]==='<'?' 그림':' '+o}"><span class="bub">${k+1}</span>${o[0]==='<'?o:`<span>${o}</span>`}</button>`).join('');
+  [...$('opts').children].forEach((b,k)=>b.onclick=()=>choose(k));$('stamp').hidden=true;$('submit').hidden=false;
+  base=performance.now()-st.el*1000;choose(st.pick);time();clearInterval(tick);tick=setInterval(()=>{time();save()},250);
+  if(focus){scrollTo(0,0);$('ask').focus({preventScroll:true})}}
+$('submit').onclick=()=>{if(locked||st.pick<0)return;time();clearInterval(tick);const i=st.A.length,q=Q[i],s=st.el,ok=st.pick===q.a,t=tier(s);locked=true;st.A.push({c:st.pick,s});st.el=0;st.pick=-1;save();omr();
+  $('submit').hidden=true;$('stamp').hidden=false;$('stamp').className=ok?'':'no';$('verdict').textContent=ok?`정답 +${score(q,ok,s)}점`:'오답 0점';$('gain').innerHTML=ok?`${fmt(s)} 고민 · ${t+1}티어 <span class="star">${stars(4-t)}</span>`:`${fmt(s)} 고민 · 해설은 성적표에서 볼 수 있습니다`;$('next').textContent=i===9?'성적표 보기':'다음 문제';$('next').focus()};
+$('next').onclick=()=>ask(true);
+function result(focus){clearInterval(tick);show('result');const A=st.A,{iq,sd}=estimate(A),p=top(iq),sc=A.map((x,i)=>score(Q[i],x.c===Q[i].a,x.s)),sum=sc.reduce((a,b)=>a+b),ok=A.filter((x,i)=>x.c===Q[i].a).length,st4=A.reduce((a,x,i)=>a+(x.c===Q[i].a?4-tier(x.s):0),0),tot=A.reduce((a,x)=>a+x.s,0);
+  $('iq').textContent=iq;$('range').textContent=`오차를 고려한 범위 ${iq-sd}~${iq+sd}`;$('say').textContent=`당신은 우리나라에서 상위 ${pct(p)}%입니다!`;
+  const px=q=>20+(q-55)/90*520,py=q=>200-165*Math.exp(-(((q-100)/15)**2)/2),pts=(a,b)=>{let s='';for(let q=a;q<=b;q++)s+=` ${px(q)},${py(q).toFixed(1)}`;return s};
+  $('curve').innerHTML=`<polygon points="${px(55)},200${pts(55,145)} ${px(145)},200" fill="#ffd3db"/><polygon points="${px(iq)},200${pts(iq,145)} ${px(145)},200" fill="#a81840"/><path d="M20 200H540" stroke="${I}" stroke-width="2"/>${[70,85,100,115,130].map(q=>`<text x="${px(q)}" y="224" text-anchor="middle" font-size="16">${q}</text>`).join('')}<path d="M${px(iq)} 200V${py(iq)-12}" stroke="${I}" stroke-width="3"/><text x="${px(iq)}" y="${py(iq)-18}" text-anchor="middle" font-size="18" font-weight="700">나</text>`;
+  $('facts').innerHTML=[['총점',`${sum.toLocaleString()} / ${Q.reduce((a,q)=>a+q.p,0).toLocaleString()}점`],['별',`${st4} / 40개`],['정답',`${ok} / 10`],['고민한 시간',fmt(tot)]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+  $('marks').innerHTML=A.map((x,i)=>{const q=Q[i],y=x.c===q.a;return `<details><summary><b>${i+1}번</b><span>${q.k} <span class="ox">${y?'정답':'오답'}</span></span><span class="star">${stars(y?4-tier(x.s):0)}</span><span>${fmt(x.s)} · ${tier(x.s)+1}티어</span><span>${sc[i]}/${q.p}</span></summary><p>정답 ${q.a+1}번. ${q.e}</p></details>`}).join('');
+  $('copy').textContent='결과 복사';$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(`브레인 배틀 IQ 10\n예측 IQ ${iq}, 상위 ${pct(p)}%\n총점 ${sum}점, 별 ${st4}/40개`);$('copy').textContent='복사했습니다'}catch{$('copy').textContent='복사할 수 없습니다'}};
+  if(focus){scrollTo(0,0);$('bye').focus({preventScroll:true})}}
+$('start').onclick=$('again').onclick=()=>{st={on:1,A:[],el:0,pick:-1};ask(true)};
+const B=['......#####.####....','....###.###.#####...','...####.##.###.####.','..##.####.####.#####','.###.###.####.##.###','.####...####.###.###','.#####.####.####..##','..###.####...######.','...######.####.###..','......####.######...','...........###......','...........##.......'];
+$('brain').innerHTML=B.map((r,y)=>[...r].map((c,x)=>`<rect x="${13+x*20}" y="${14+y*32}" width="14" height="25" rx="7" fill="${c==='#'?I:'#fff'}" stroke="${c==='#'?I:P}" stroke-width="1.3"/>`).join('')).join('');
+try{const s=JSON.parse(localStorage.getItem(K));if(s?.on&&Array.isArray(s.A))st=s}catch{}
+if(st.on)ask();
+}</script></body></html>
