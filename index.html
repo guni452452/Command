@@ -748,7 +748,7 @@ else{v.c=(v.c||0)+((m.a==1?1:m.a==2?-1:0)-(v.c||0))*Math.min(1,dt*12);g.bd.posit
 const t=m.k=='b'?'도적 · '+(m.t?'철':'나무')+' '+m.n+'/3':m.k=='s'?'눈사람':'공허벌레';if(v.lb.t!=t)v.lb.set(t);v.lb.visible=dist(q3,v.x,v.z)<9;v.lb.position.set(v.x,m.k=='s'?3.1:m.k=='v'?2.5:2.7+(m.n||0)*.2,v.z)}
 for(const k in mobV)if(!liv.has(+k)){const v=mobV[k];if(v.h>1)burst(v.x,1,v.z,v.k=='s'?0xffffff:v.k=='v'?'*#b05cff':0x8a5a2e,20,6);sc.remove(v.g,v.lb);free3(v.g);free3(v.lb);delete mobV[k]}
 // 날아가는 눈덩이, 거미줄, 불똥
-for(const a of S.ev)if(a[0]>evN){evN=a[0];const[,k,x0,z0,x1,z1,d,id]=a;let g,ln=null;if(k=='w'){g=G4([.5,.5,.05,'*#ffffff',0,0,0],[.05,.5,.5,'*#e8e4ff',0,0,0],[.36,.05,.36,'*#ffffff',0,0,0]);ln=bm(1,1,1,'*#f4f2ff',0,0,0);ln.castShadow=false;sc.add(ln)}else if(k=='s')g=G4([.34,.34,.34,0xffffff,0,0,0]);else{g=G4([.3,.3,.3,'*#ffb52e',0,0,0],[.42,.18,.18,'*#ff5a1a',0,0,0]);burst(x0,.1,z0,'*#ff7a1c',5,3)}sc.add(g);fxE.push({k,g,ln,x0,z0,x1,z1,d,t:0,id});if(dist(q3,x0,z0)<12)sn(k=='w'?1100:k=='s'?420:200,.12)}
+for(const a of S.ev)if(a[0]>evN){evN=a[0];const[,k,x0,z0,x1,z1,d,id]=a;if(k=='x'){for(let i=0;i<25;i++){const X=x0-2+i%5,Z=z0-2+(i/5|0);burst(X,.3,Z,i%3?'*#7fd0ff':0xe8eef4,3,2.6)}if(dist(q3,x0,z0)<12){sn(900,.12);sn(300,.25)}continue}let g,ln=null;if(k=='w'){g=G4([.5,.5,.05,'*#ffffff',0,0,0],[.05,.5,.5,'*#e8e4ff',0,0,0],[.36,.05,.36,'*#ffffff',0,0,0]);ln=bm(1,1,1,'*#f4f2ff',0,0,0);ln.castShadow=false;sc.add(ln)}else if(k=='s')g=G4([.34,.34,.34,0xffffff,0,0,0]);else{g=G4([.3,.3,.3,'*#ffb52e',0,0,0],[.42,.18,.18,'*#ff5a1a',0,0,0]);burst(x0,.1,z0,'*#ff7a1c',5,3)}sc.add(g);fxE.push({k,g,ln,x0,z0,x1,z1,d,t:0,id});if(dist(q3,x0,z0)<12)sn(k=='w'?1100:k=='s'?420:200,.12)}
 for(let i=fxE.length-1;i>=0;i--){const o=fxE[i];o.t+=dt;const k=Math.min(1,o.t/o.d),g=o.g;let end=k>=1;
 if(o.k=='p'){g.position.set(o.x+o.vx*o.t,o.y+1.6*o.t-3*o.t*o.t,o.z+o.vz*o.t);g.rotation.set(o.t*5,o.t*7,o.t*3);g.scale.set(1+k,1-k*.6,1-k*.4)}
 else{const x=o.x0+(o.x1-o.x0)*k,z=o.z0+(o.z1-o.z0)*k,y=o.k=='f'?.1+Math.sin(k*Math.PI)*3.4:o.k=='s'?1.5-.7*k+Math.sin(k*Math.PI)*.7:.95;g.position.set(x,y,z);g.rotation.set(o.t*9,o.t*12,o.k=='w'?o.t*20:0);if(o.k=='w')g.scale.setScalar(.7+k*.9);
@@ -836,6 +836,7 @@ if(k=='rail'&&!S.ph&&dist(p,e[0]+.5,e[1]+.5)<2.6){if(sidx()>=0)return{t:'선로 
 if(k=='rail'&&nearT(1,p)){const t=Math.min(c,rC8()-S.rl);return{t:'화물차에 선로 '+t+'개 넣기',no:t<1?'화물차가 가득 찼어요 ('+rC8()+'개)':'',f(){S.rl+=t;h.n=c-t;if(h.n<1)delete S.H[u]}}}
 if(k=='bucket'&&h.w&&(nearT(2,p)||nearCar(0,p)))return{t:S.sc[u]?'물 붓는 중… '+Math.min(99,S.sc[u]*100|0)+'%':'1초 동안 꾹 눌러 물 붓기',hold:1,f(){}};
 if(k=='bucket'&&!h.w&&nearW(p)&&!S.it.some(o=>o.k!='bolt'&&o.k!=k&&dist(p,o.x,o.z)<.8))return{t:S.sc[u]?'물 푸는 중… '+Math.min(99,S.sc[u]*100|0)+'%':'1초 동안 꾹 눌러 물 푸기',hold:1,f(){}};
+if(k=='bucket'&&fireN(u,p))return{t:S.sc[u]?'불 끄는 중… '+Math.min(99,S.sc[u]*100|0)+'%':'1초 동안 꾹 눌러 주변 5x5 불 끄기',hold:1,f(){}};
 if((k=='wood'||k=='iron')&&!S.ph){let w=null,bd=1.75;(k=='wood'?wt:lt3).forEach(o=>{if(S.br[o.i])return;const d=dist(p,o.x,o.z)-.4*Math.cos(Math.atan2(o.x-p.x,o.z-p.z)-p.ry);if(d<bd){bd=d;w=o}});if(w)return{t:k=='wood'?'나무 다리 놓기 (나무 1개)':'철 다리 놓기 (철 1개)',x:w.x,z:w.z,f(){S.br[w.i]=1;ct3(u,'br');h.n=c-1;if(h.n<1)delete S.H[u]}}}
 const b=item(o=>o.k!=k);
 if(b){const t=Math.min(b.n,CAP),all=b.n<=t,ou=S.ph&&!inSt(S.leg,b.x,b.z),sp=ou?null:all?{x:b.x,z:b.z}:slot(k,b.x,b.z);return{t:NM[b.k]+'(으)로 바꿔 들기',no:sp?'':ou?'휴게소 땅 밖에는 놓을 수 없어요':'바꿀 자리가 없어요',x:b.x,z:b.z,f(){const h2={k:b.k,n:t};if(b.w)h2.w=1;b.n-=t;if(all)S.it.splice(S.it.indexOf(b),1);put(sp,k,c,h.w);S.H[u]=h2;S.v++}}}
@@ -907,19 +908,21 @@ delete S.mn[u];delete S.mp[u];delete S.sc[u];delete S.pf[u];delete pfT[u];S.dn[u
 const mobAt=(p,h)=>{if(!h||(h.k!='axe'&&h.k!='pickaxe'))return null;let b=null,d=1.75;(S.mb||[]).forEach(m=>{const e=dist(p,m.x,m.z);if(e<d){d=e;b=m}});return b};
 function hitMob(m,u){m.h++;S.v++;if(m.h<3)return;S.mb=S.mb.filter(q=>q!=m);delete BR[m.i];const a=at(S.ex),give=(k,n)=>put(slot(k,m.x,m.z)||slot(k,a.x,a.z+2),k,n);
 if(m.k=='b'){if(m.n)give(m.t?'iron':'wood',m.n);tp(m.n?'도적을 잡아 '+(m.t?'철':'나무')+' '+m.n+'개를 되찾았어요!':'도적을 잡았어요!')}else if(m.k=='s'){give('iron',3);tp('눈사람을 잡아 철 3개를 얻었어요!')}else tp('공허벌레를 잡았어요!')}
+// 화산의 불 끄기: 내가 선 칸을 가운데로 5x5 안의 불꽃과 몸에 붙은 불
+const in5=(p,o)=>Math.abs(Math.floor(o.x)-Math.floor(p.x))<3&&Math.abs(Math.floor(o.z)-Math.floor(p.z))<3,fireN=(u,p)=>!S.ph&&(S.fl.some(f=>in5(p,f))||pids().some(v=>S.pf[v]&&S.pf[v].b&&(v==u||in5(p,PP(v)))));
+const douse=(u,p,ids)=>{S.fl=S.fl.filter(f=>!in5(p,f)||(delete BR['f'+f.i],false));ids.forEach(v=>{const f=S.pf[v];if(f&&f.b&&(v==u||in5(p,PP(v)))){delete f.b;if(pfT[v]){delete pfT[v].b;delete pfT[v].k}}});ev3('x',Math.floor(p.x)+.5,Math.floor(p.z)+.5,0,0,.1);tp('주변의 불을 껐어요!',u)};
 // 거미줄에 걸렸을 때 Space: 0.5초에 한 번만 먹힘
 const webTap=u=>{const f=PF(u);if((webC[u]||0)>0)return;webC[u]=.5;f.w--;if(f.w<1){delete f.w;wSafe[u]=2.5}};
 const THINK={
-// 도적: 떨어진 재료를 줍고, 없으면 그 재료를 든 사람에게서 하나씩 빼앗음. 3개를 채우면 사람에게서 가장 먼 곳으로 도망
+// 도적: 바닥에 떨어진 재료만 훔치고, 사람이 손에 든 것은 건드리지 않음. 3개를 채우면 사람에게서 가장 먼 곳으로 도망
 b(m,b,dt,ids){const k=m.t?'iron':'wood',ful=m.n>=3;m.a=ful?2:1;
 if(ful){const q=nearP(m,ids);if(b.c<=0||!b.w||!b.w.length){b.c=.5;const P=ids.filter(u=>S.dn[u]==null).map(PP);if(!q||q.d>9)b.w=null;else b.w=think(m,(x,z,d)=>{let e=99;P.forEach(p=>{const t=dist(p,x,z);e=Math.min(e,t);if(t<d*1.1)e-=2});return Math.min(e,14)-d*.12})}if(!stepM(m,b,5,dt))m.a=3;return}
 const ok=o=>o.k==k&&o.x>mLo()&&o.x<mHi()+1;let t=null,bd=1e9;
 if(b.c<=0){b.c=.6;const f=flood(m.x,m.z),reach=(x,z)=>{let v=null;for(const[a,c]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const e=f.d.get(code(x+a,z+c));if(e!=null&&(v==null||e<v))v=e}return v};S.it.forEach(o=>{if(!ok(o))return;const d=reach(o.x,o.z);if(d!=null&&d<bd){bd=d;t={x:o.x,z:o.z}}});
-if(!t)ids.forEach(u=>{const h=S.H[u],p=PP(u);if(!alive(u)||!h||h.k!=k)return;const d=reach(p.x,p.z);if(d!=null&&d<bd){bd=d;t={x:p.x,z:p.z}}});
 if(t)b.w=think(m,(x,z,d)=>-Math.hypot(x-t.x,z-t.z)*10-d*.01);else if(!b.w||!b.w.length){const a=at(S.ex);b.w=think(m,(x,z)=>-Math.abs(Math.hypot(x-a.x,z-a.z)-6)+Math.random()*4)}b.t=t}
 const mv=stepM(m,b,3.3,dt);b.s=Math.max(0,(b.s||0)-dt);if(!mv)m.a=0;if(b.s>0)return;
-const o=S.it.find(o=>ok(o)&&dist(o,m.x,m.z)<1.25),v=!o&&nearP(m,ids,u=>S.H[u]&&S.H[u].k==k);
-if(o){if((o.n=(o.n||1)-1)<1)S.it.splice(S.it.indexOf(o),1)}else if(v&&v.d<1.2){const h=S.H[v.u];if((h.n=(h.n||1)-1)<1)delete S.H[v.u]}else return;
+const o=S.it.find(o=>ok(o)&&dist(o,m.x,m.z)<1.25);
+if(!o)return;if((o.n=(o.n||1)-1)<1)S.it.splice(S.it.indexOf(o),1);
 b.s=.8;b.c=0;m.n++;S.v++;tp(m.n>2?'도적이 '+(m.t?'철':'나무')+' 3개를 챙겨 도망쳐요! 잡으면 되찾을 수 있어요':'도적이 '+(m.t?'철':'나무')+'을(를) 훔쳤어요!'.replace('을(를)',m.t?'을':'를'))},
 // 눈사람: 천천히 어슬렁거리고, 모험 이상에서는 보이는 사람에게 눈덩이를 던짐
 s(m,b,dt,ids){const q=nearP(m,ids),th=RM.go.d>2;if(b.c<=0){b.c=2+Math.random()*2;b.w=think(m,(x,z,d)=>d>12?-99:th&&q&&q.d<14?-Math.abs(dist(q,x,z)-5)-(clr3({x,z},q)?0:8)+Math.random():Math.random())}b.s=(b.s??2)-dt;if(m.a==2){if(b.s<2.55)m.a=0;return}
@@ -968,7 +971,7 @@ const mb=wb?null:mobAt(p,h),tg=wb||mb?null:target(p,h);
 if(mb){const SW=SWT[h.k];mt[u]=(mt[u]||0)+dt;S.mn[u]=-mb.i-1;if(mt[u]>=SW){mt[u]-=SW;hitMob(mb,u)}S.mp[u]=Math.round(mt[u]/SW*100)/100}
 else if(tg){const SW=SWT[h.k];mt[u]=(mt[u]||0)+dt;S.mn[u]=tg.i+1;if(mt[u]>=SW){mt[u]-=SW;const hh=(S.hp[tg.i]||0)+1;if(hh>=hitN(tg))mine(tg,u);else S.hp[tg.i]=hh}S.mp[u]=Math.round(mt[u]/SW*100)/100}else{mt[u]=0;delete S.mn[u];delete S.mp[u]}
 // 양동이: 물가나 물탱크 옆에서 Space를 1초 동안 누르고 있어야 물을 푸거나 부음
-if(h&&h.k=='bucket'&&p.sp&&!wb&&(h.w?nearT(2,p)||nearCar(0,p):nearW(p))){const c=(S.sc[u]||0)+dt;if(c>=1){delete S.sc[u];if(h.w){delete h.w;S.heat=0;S.fire=0;ct3(u,'wa');tp('물탱크를 가득 채웠어요!',u)}else{h.w=1;tp('물을 담았어요! 물탱크 옆에서 Space를 1초 눌러요',u)}}else S.sc[u]=Math.round(c*100)/100}else if(S.sc[u]!=null)delete S.sc[u]});
+const wtr=h&&h.k=='bucket'&&(h.w?nearT(2,p)||nearCar(0,p):nearW(p)),fir=h&&h.k=='bucket'&&fireN(u,p);if(p.sp&&!wb&&(wtr||fir)){const c=(S.sc[u]||0)+dt;if(c>=1){delete S.sc[u];if(fir)douse(u,p,ids);if(!wtr);else if(h.w){delete h.w;S.heat=0;S.fire=0;ct3(u,'wa');tp('물탱크를 가득 채웠어요!',u)}else{h.w=1;tp('물을 담았어요! 물탱크 옆에서 Space를 1초 눌러요',u)}}else S.sc[u]=Math.round(c*100)/100}else if(S.sc[u]!=null)delete S.sc[u]});
 beast(dt,ids);mobs(dt,ids);
 // 우유차 위의 볼트: 가까이 간 사람이 먹음
 if(S.mk){const j=slotOf(10),u=j>0&&ids.find(u=>S.dn[u]==null&&nearCar(j,PP(u)));if(u){S.coin+=S.mk;tp('우유차 볼트를 먹었어요! +'+S.mk);S.mk=0}}
